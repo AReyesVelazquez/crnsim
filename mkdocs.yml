@@ -1,6 +1,6 @@
 site_name: CRNSim
 site_description: A unified tool for chemical reaction networks
-site_url: https://AReyesVelazquez.github.io/crnsim/
+site_url: https://areyesvelazquez.github.io/crnsim/
 
 theme:
   name: material
@@ -9,12 +9,6 @@ plugins:
   - search
   - mkdocs-jupyter
 
-nav:
-  - Home: index.md
-  - Getting started: getting_started.md
-  - Tutorials:
-      - Examples: tutorials/Examples.ipynb
-
 markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
@@ -22,3 +16,9 @@ markdown_extensions:
 extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - Getting started: getting_started.md
+  - Tutorials:
+      - Examples: tutorials/Examples.ipynb
