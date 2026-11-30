@@ -465,12 +465,30 @@
 <p>CRNSim is a Python library for simulating and analysing chemical reaction networks.</p>
 <h2 id="what-it-does">What it does</h2>
 <ul>
-<li>Symbolic construction of CRNs</li>
-<li>Numerical integration of the chemical master equation</li>
-<li>FLCA simulation</li>
-<li>SSA trajectories</li>
-<li>Moment closure</li>
-<li>Publication-quality plotting</li>
+<li>
+<p><strong>Build chemical reaction networks symbolically.</strong><br />
+  Define species, complexes, and reactions, then inspect the CME, its adjoint, and the mass-action ODE system.</p>
+</li>
+<li>
+<p><strong>Solve the chemical master equation exactly on a finite Fock lattice.</strong><br />
+  Propagate the full probability distribution using the Fock-lattice cellular automaton.</p>
+</li>
+<li>
+<p><strong>Run stochastic simulations.</strong><br />
+  Generate trajectories with Gillespie’s Stochastic Simulation Algorithm.</p>
+</li>
+<li>
+<p><strong>Simulate continuum approximations.</strong><br />
+  Integrate mean-field ODEs and higher-order moment-closure systems.</p>
+</li>
+<li>
+<p><strong>Explore probability fluxes.</strong><br />
+  Identify the high-flux regions of the Fock lattice, where the system is most likely to be observed.</p>
+</li>
+<li>
+<p><strong>Create publication-quality plots.</strong><br />
+  Compare FLCA, SSA, mean-field, and moment-closure results in a single figure.</p>
+</li>
 </ul>
 <h2 id="quick-example">Quick example</h2>
 <pre><code class="language-python">from crnsim import CRN, sim_crn, plot_crn
