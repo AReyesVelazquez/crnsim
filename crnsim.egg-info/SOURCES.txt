@@ -1,7 +1,0 @@
-README.md
-pyproject.toml
-crnsim.egg-info/PKG-INFO
-crnsim.egg-info/SOURCES.txt
-crnsim.egg-info/dependency_links.txt
-crnsim.egg-info/requires.txt
-crnsim.egg-info/top_level.txt
