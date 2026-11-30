@@ -4,3 +4,4 @@ __pycache__/
 *.egg-info/
 site/
 .ipynb_checkpoints/
+.cache/mkdocs-jupyter
