@@ -5,6 +5,12 @@ site_url: https://AReyesVelazquez.github.io/crnsim/
 theme:
   name: material
 
+plugins:
+  - search
+  - mkdocs-jupyter
+
 nav:
   - Home: index.md
   - Getting started: getting_started.md
+  - Tutorials:
+      - Examples: tutorials/examples.ipynb
