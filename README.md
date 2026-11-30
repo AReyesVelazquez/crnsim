@@ -1,0 +1,1 @@
+CRNSim is a Python library for simulating and analysing chemical reaction networks.
