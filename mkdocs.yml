@@ -1,0 +1,10 @@
+site_name: CRNSim
+site_description: A unified tool for chemical reaction networks
+site_url: https://AReyesVelazquez.github.io/crnsim/
+
+theme:
+  name: material
+
+nav:
+  - Home: index.md
+  - Getting started: getting_started.md
