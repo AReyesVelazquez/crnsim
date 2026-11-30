@@ -13,4 +13,4 @@ nav:
   - Home: index.md
   - Getting started: getting_started.md
   - Tutorials:
-      - Examples: tutorials/examples.ipynb
+      - Examples: tutorials/Examples.ipynb
