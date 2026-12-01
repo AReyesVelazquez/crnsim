@@ -13,15 +13,11 @@ pip install -e .
 ```python
 from crnsim import CRN
 
-crn = CRN(
-    species=["A", "B"],
-    reactions=[
-        ("A", "B", 0.1),
-        ("B", "A", 0.2),
-    ],
-)
+crn = CRN(species=["A", "B"],
+          reactions=[("A", "B", 0.1),
+                     ("B", "A", 0.2),],)
 
-print(crn.meanfield_rhs([0.4, 0.6], N=1))
+display(crn.cme_sym())
 ```
 
 ## Next steps
