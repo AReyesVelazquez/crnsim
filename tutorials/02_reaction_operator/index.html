@@ -448,6 +448,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reaction-operator_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reaction operator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-operators-to-a-finite-generator-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From operators to a finite generator matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chemical-master-equation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chemical master equation
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -506,6 +539,39 @@
     <span class="md-ellipsis">
       
         Ladder operators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reaction-operator_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reaction operator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-operators-to-a-finite-generator-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From operators to a finite generator matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chemical-master-equation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chemical master equation
       
     </span>
   </a>
@@ -1250,35 +1316,27 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </style>
 <!-- End of mermaid configuration --><div class="jupyter-wrapper">
 <div class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54d7957c-a5f0-441c-be7f-e1643bc660d1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59daa2e0-067c-468c-91f4-a5d1e9c27cca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="reaction-operator">Reaction operator<a class="anchor-link" href="#reaction-operator">¶</a></h1><h2 id="fock-lattice">Fock lattice<a class="anchor-link" href="#fock-lattice">¶</a></h2><p>The <strong>Fock-lattice cellular automaton</strong> interpretation of chemical reaction networks approach them as discrete, stochastic systems. Let $N$ be the total number of particles in the reservoir at some time $t$. The occupation-number lattice
+<h1 id="reaction-operator">Reaction operator<a class="anchor-link" href="#reaction-operator">¶</a></h1><h2 id="fock-lattice">Fock lattice<a class="anchor-link" href="#fock-lattice">¶</a></h2><p>The <strong>Fock-lattice cellular automaton</strong> interpretation of chemical reaction networks approaches CRNs as discrete, stochastic systems. Let $N$ be the total number of particles in the reservoir at some time $t$. The occupation-number lattice
 $$
     \mathcal{F}_{\leq N} = \left\{ \mathbf{n}\in\mathbb{Z}_{\geq 0}^M : \sum_{\omega=1}^{M}n_\omega \leq N\right\},
 $$
 called the <strong>Fock lattice</strong> indexes all possible population configurations of the system for $M$ species with total population at most $N$.</p>
-<p>The state of the system is described a normalised probability distribution over the lattice, i.e.,
+<p>The Fock lattice is isomorphic to the set of complexes $\mathcal{Q}^{(p)}$ when $p=N$: for each complex $q_i \in \mathcal{Q}$ we can find a configuration $\mathbf{q}_i = (Q_{1,i}, \ldots, Q_{M,i}) \in \mathcal{F}_{\leq N} \Leftrightarrow \mathcal{Q} \simeq \mathcal{F}_{\leq N}$.</p>
+<p>The state of the system is described by a normalised probability distribution over the lattice, i.e.,
 $$
     \left\{ \Psi_t(\mathbf{n})\right\}_{\mathbf{n} \in \mathcal{F}_{\leq N}}, \qquad  \sum_{\mathbf{n} \in \mathcal{F}_{\leq N}} \Psi_t(\mathbf{n}) = 1.
 $$</p>
 <h2 id="ladder-operators">Ladder operators<a class="anchor-link" href="#ladder-operators">¶</a></h2><p>Consider the measure function
 $$
-    \Psi_{t}^{(k)}(\mathbf{n}) = \frac{1}{N+1} \frac{k!}{\prod_{\omega=1}^{M} n_{\omega}!} \prod_{\omega=1}^{M} \left[p_{\omega}(t) \right]^{n_\omega}, \qquad  \sum_{\mathbf{n} \in \mathcal{F}_{\leq N}} \Psi_t(\mathbf{n}) = 1
-$$</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e4ef7bac-3605-4396-989b-e207970039e8">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+    \Psi_{t}^{(k)}(\mathbf{n}) = \frac{1}{N+1} \frac{k!}{\prod_{\omega=1}^{M} n_{\omega}!} \prod_{\omega=1}^{M} \left[p_{\omega}(t) \right]^{n_\omega}, \qquad  \sum_{\mathbf{n} \in \mathcal{F}_{\leq N}} \Psi_t(\mathbf{n}) = 1.
+$$
+Here $p_\omega(t)$ is the probability that a single particle is in state $\omega$, and $k=\sum_\omega n_\omega$.</p>
 <p>We define ladder operators
 $$
     \hat{p}_{\omega} = (k+1) p_{\omega}(t), \qquad \hat{x}_{\omega} = \frac{1}{k} \frac{\partial}{\partial p_{\omega}(t)},
@@ -1290,38 +1348,53 @@ $$
     \hat{x}_{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = \Psi_{t}^{(k-1)}(\mathbf{n}-\mathbf{e}_\omega),
 $$
 with $\mathbf{e}_\omega \in \mathbb{Z}_{\geq 0}^M$ the one-hot vector with a single 1 in position $\omega$ and zeros elsewhere. The operator $\hat{p}_{\omega}$ raises the occupation number $n_\omega$ by one, and the operator $\hat{x}_{\omega}$ lowers it by one.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b39d5b69-2fff-4d9d-9dce-5ecfe1f6c224">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>giving
+<p>A number operator satisfying $\hat{n}_{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = n_{\omega} \Psi_{t}^{(k)}(\mathbf{n})$ can be constructed as $\hat{n}_{\omega} = \hat{p}_{\omega} \hat{x}_{\omega}$. It can be verified that these operators satisfy the canonical commutation relations
 $$
-    \hat{p}_{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = (n_{\omega}+1)\,\Psi_{t}^{(k+1)}(\mathbf{n}+\mathbf{e}_\omega),
+    [\hat{x}_\alpha, \hat{p}_\beta] = \delta_{\alpha,\beta}, \qquad
+    [\hat{x}_\alpha, \hat{x}_\beta] = [\hat{p}_\alpha, \hat{p}_\beta] = 0,
+$$
+where $[\hat{a}, \hat{b}] = \hat{a}\hat{b} - \hat{b}\hat{a}$.</p>
+<h2 id="reaction-operator">Reaction operator<a class="anchor-link" href="#reaction-operator">¶</a></h2><p>For a single reaction</p>
+<p>$$
+    q_i \xrightarrow{z_{ij}} q_j,
+$$</p>
+<p>define complex-level ladder operators</p>
+<p>$$
+    \hat P_i
+    =
+    \prod_{\omega=1}^{M}
+    \left[\hat p_\omega\right]^{Q_{\omega,i}},
     \qquad
-    \hat{x}_{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = \Psi_{t}^{(k-1)}(\mathbf{n}-\mathbf{e}_\omega).
-$$
-Thus  The number operator is (\hat{n}<em>{\omega} = \hat{p}</em>{\omega} \hat{x}<em>{\omega}), satisfying (\hat{n}</em>{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = n_{\omega} \Psi_{t}^{(k)}(\mathbf{n})), and one checks that (\hat{x}<em>{\omega} \hat{p}</em>{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = (n_{\omega}+1) \Psi_{t}^{(k)}(\mathbf{n})). It follows that these operators satisfy the canonical commutation relations
-[
-[\hat{x}<em>\alpha, \hat{p}</em>\beta] = \delta_{\alpha,\beta}, \qquad
-[\hat{x}<em>\alpha, \hat{x}</em>\beta] = [\hat{p}<em>\alpha, \hat{p}</em>\beta] = 0,
-]
-where ([\hat{a}, \hat{b}] := \hat{a}\hat{b} - \hat{b}\hat{a}).</p>
+    \hat X_i
+    =
+    \prod_{\omega=1}^{M}
+    \left[\hat x_\omega\right]^{Q_{\omega,i}}.
+$$</p>
+<p>The coefficient reaction operator corresponding to this reaction is</p>
+<p>$$
+    \hat G_{i\to j} = \frac{z_{ij}}{\prod_{\omega=1}^{M} Q_{\omega,i}!} \hat P_i \left(\hat X_j - \hat X_i \right).
+$$</p>
+<p>Acting on $\Psi_t$, this operator reproduces the gain and loss terms of the
+chemical master equation.</p>
+<p>For a network with several reactions,</p>
+<p>$$
+\hat G
+=
+\sum_{(i,j)\in\mathcal R}
+\hat G_{i\to j}.
+$$</p>
+<p>In <code>crnsim</code>, the symbolic reaction operator and its adjoint can be obtained
+with <code>reactions_to_operator()</code>.</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=244c63e8-a7b0-4bc6-a702-7d41e3e8a8ee">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b39d5b69-2fff-4d9d-9dce-5ecfe1f6c224">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
 <clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-1">
@@ -1337,28 +1410,40 @@ where ([\hat{a}, \hat{b}] := \hat{a}\hat{b} - \hat{b}\hat{a}).</p>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">crnsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRN</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
 
-<span class="c1"># Birth-death / reversible conversion</span>
-<span class="n">birth_death</span> <span class="o">=</span> <span class="n">CRN</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
-                  <span class="n">reactions</span><span class="o">=</span><span class="p">[(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">),</span>
-                             <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">)])</span>
+<span class="n">birth_death</span> <span class="o">=</span> <span class="n">CRN</span><span class="p">(</span>
+    <span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
+    <span class="n">reactions</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">),</span>
+    <span class="p">],</span>
+<span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Species       :"</span><span class="p">,</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">species</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Complexes     :"</span><span class="p">,</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">complexes</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Reactions     :"</span><span class="p">,</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">reactions</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Reaction rates:"</span><span class="p">,</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">constants</span><span class="p">)</span>
+<span class="n">G</span><span class="p">,</span> <span class="n">G_dagger</span> <span class="o">=</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">reactions_to_operator</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Forward reaction operator G:"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Adjoint reaction operator G†:"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">G_dagger</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-1">from crnsim import CRN
 from IPython.display import display
 
-# Birth-death / reversible conversion
-birth_death = CRN(species=["A", "B"],
-                  reactions=[("A", "B", 0.35),
-                             ("B", "A", 0.70)])
+birth_death = CRN(
+    species=["A", "B"],
+    reactions=[
+        ("A", "B", 0.35),
+        ("B", "A", 0.70),
+    ],
+)
 
-print("Species       :", birth_death.species)
-print("Complexes     :", birth_death.complexes)
-print("Reactions     :", birth_death.reactions)
-print("Reaction rates:", birth_death.constants)</div>
+G, G_dagger = birth_death.reactions_to_operator()
+
+print("Forward reaction operator G:")
+display(G)
+
+print("Adjoint reaction operator G†:")
+display(G_dagger)</div>
 </div>
 </div>
 </div>
@@ -1370,11 +1455,212 @@ print("Reaction rates:", birth_death.constants)</div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Species       : ['A', 'B']
-Complexes     : ['0', 'B', 'A']
-Reactions     : [(2, 1, 0), (1, 2, 1)]
-Reaction rates: [0.35 0.7 ]
+<pre>Forward reaction operator G:
 </pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedLatex jp-OutputArea-output" data-mime-type="text/latex" tabindex="0">
+$\displaystyle z_{0} p_{A} \left(- x_{A} + x_{B}\right) + z_{1} p_{B} \left(x_{A} - x_{B}\right)$
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Adjoint reaction operator G†:
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedLatex jp-OutputArea-output" data-mime-type="text/latex" tabindex="0">
+$\displaystyle z_{0} \left(- x_{dag A} + x_{dag B}\right) p_{dag A} + z_{1} \left(x_{dag A} - x_{dag B}\right) p_{dag B}$
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b0bf9244-4f26-4e01-b963-1379c49a0d1c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="from-operators-to-a-finite-generator-matrix">From operators to a finite generator matrix<a class="anchor-link" href="#from-operators-to-a-finite-generator-matrix">¶</a></h2><p>The Fock lattice $\mathcal{F}_{\leq N}$ is finite, so the reaction operator can be represented as an ordinary matrix.</p>
+<p>For a given truncation $N$, the state vector is $\boldsymbol{\Psi}(t) \in \mathbb{R}^{|\mathcal{F}_{\leq N}|}$.</p>
+<p>The chemical master equation becomes</p>
+<p>$$
+    \frac{\mathrm{d}}{\mathrm{d}t}\boldsymbol{\Psi}(t) = \mathbf{G}\,\boldsymbol{\Psi}(t),
+$$</p>
+<p>where $\mathbf{G}\in \mathbb{R}^{|\mathcal{F}_{\leq N}| \times |\mathcal{F}_{\leq N}|}$ is the finite generator matrix obtained from the reaction operator $\hat{G}$. The matrix $\mathbf{G}$ has one row and one column per Fock state. For two distinct Fock states $\mathbf{n}$ and $\mathbf{m}$, let</p>
+<p>$$
+    r_{\mathbf{n}\to\mathbf{m}} dt
+    =
+    \begin{cases}
+    z_{ij}\,h_i(\mathbf{n}), &amp; \text{if } \mathbf{m} = \mathbf{n} + \Delta\mathbf{q}_{ij} dt, \$$4pt]
+    0, &amp; \text{otherwise},
+    \end{cases}
+$$
+be the probability of the CRN going from state $\mathbf{n}$ to state $\mathbf{m}$ in a single reaction, which occurs in a time-interval interval $dt$.</p>
+<p>Then the generator matrix is</p>
+<p>$$
+    G_{\mathbf{m},\mathbf{n}}
+    =
+    \begin{cases}
+    r_{\mathbf{n}\to\mathbf{m}}, &amp; \mathbf{m}\neq \mathbf{n}, \$$6pt]
+    -\displaystyle\sum_{\mathbf{m}'\neq \mathbf{n}} r_{\mathbf{n}\to\mathbf{m}'}, &amp; \mathbf{m}=\mathbf{n}.
+    \end{cases}
+$$</p>
+<p>This is the usual Markov generator convention: each column sums to zero,</p>
+<p>$$
+    \mathbf{1}^{\mathrm T}\mathbf{G}
+    =
+    \mathbf{0}.
+$$</p>
+<p>Because off-diagonal entries are nonzero only between states connected by a single reaction, $\mathbf{G}$ is also the weighted adjacency matrix, or Kirchhoff matrix, of the reaction graph on the Fock lattice.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3bb2505d-e398-48c8-b298-1552f8f0f730">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-2">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">N_total</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="n">G_mat</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">state_index</span> <span class="o">=</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">build_G</span><span class="p">(</span><span class="n">N_total</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of Fock states:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">states</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First states in lexicographic/total-order:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">states</span><span class="p">[:</span><span class="mi">10</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Generator shape:"</span><span class="p">,</span> <span class="n">G_mat</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Nonzeros:"</span><span class="p">,</span> <span class="n">G_mat</span><span class="o">.</span><span class="n">nnz</span><span class="p">)</span>
+
+<span class="c1"># Kolmogorov / probability conservation:</span>
+<span class="c1"># columns of a Markov generator sum to zero</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Column sums (max abs deviation from 0):"</span><span class="p">,</span>
+      <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G_mat</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">())))</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-2">import numpy as np
+
+N_total = 5
+
+G_mat, states, state_index = birth_death.build_G(N_total)
+
+print("Number of Fock states:", len(states))
+print("First states in lexicographic/total-order:")
+print(states[:10])
+
+print("\nGenerator shape:", G_mat.shape)
+print("Nonzeros:", G_mat.nnz)
+
+# Kolmogorov / probability conservation:
+# columns of a Markov generator sum to zero
+print("Column sums (max abs deviation from 0):",
+      np.max(np.abs(np.asarray(G_mat.sum(axis=0)).ravel())))</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Number of Fock states: 21
+First states in lexicographic/total-order:
+[(0, 0), (0, 1), (1, 0), (0, 2), (1, 1), (2, 0), (0, 3), (1, 2), (2, 1), (3, 0)]
+
+Generator shape: (21, 21)
+Nonzeros: 50
+Column sums (max abs deviation from 0): 2.220446049250313e-16
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b8b543d-1af5-41e6-bf03-679857a9a346">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="chemical-master-equation">Chemical master equation<a class="anchor-link" href="#chemical-master-equation">¶</a></h2><p>On the Fock lattice, the chemical master equation is the finite linear system</p>
+<p>$$
+    \frac{\mathrm{d}}{\mathrm{d}t}\Psi_t(\mathbf{n}) = \sum_{\mathbf{m}}  G_{\mathbf{n},\mathbf{m}} \Psi_t(\mathbf{m}),
+$$</p>
+<p>which is equivalent to</p>
+<p>$$
+    \frac{\mathrm{d}}{\mathrm{d}t}\boldsymbol{\Psi}(t) = \mathbf{G}\,\boldsymbol{\Psi}(t).
+$$</p>
+<p>Writing the sum explicitly gives the standard gain–loss form</p>
+<p>$$
+    \frac{\mathrm{d}}{\mathrm{d}t}\Psi_t(\mathbf{n}) =
+    \sum_{\mathbf{m}\neq\mathbf{n}} r_{\mathbf{m}\to\mathbf{n}}
+    \Psi_t(\mathbf{m}) - \left( \sum_{\mathbf{m}\neq\mathbf{n}} r_{\mathbf{n}\to\mathbf{m}} \right) \Psi_t(\mathbf{n}).
+$$</p>
+<p>The first term collects probability flowing into state $\mathbf{n}$; the second collects probability flowing out.</p>
+<p>In <code>crnsim</code>, <code>build_G</code> produces exactly this generator matrix. The CME can be displayed symbolically with the method <code>cme_sym()</code></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9150fc11-91d8-47b7-8166-5613b884b50c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-3">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">birth_death</span><span class="o">.</span><span class="n">cme_sym</span><span class="p">())</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-3">display(birth_death.cme_sym())</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedLatex jp-OutputArea-output" data-mime-type="text/latex" tabindex="0">
+$\displaystyle dΨ/dt = - n_{A} z_{0} Ψ{\left(n_{A},n_{B} \right)} - n_{B} z_{1} Ψ{\left(n_{A},n_{B} \right)} + z_{0} \left(n_{A} + 1\right) Ψ{\left(n_{A} + 1,n_{B} - 1 \right)} + z_{1} \left(n_{B} + 1\right) Ψ{\left(n_{A} - 1,n_{B} + 1 \right)}$
 </div>
 </div>
 </div>
