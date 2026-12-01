@@ -41,4 +41,5 @@ nav:
   - Getting started: getting_started.md
   - Tutorials:
       - 1. Introduction to CRNs: tutorials/01_introduction_to_crns.ipynb
-      - 2. Simulating CRNs: tutorials/02_reaction_operator.ipynb
+      - 2. Reaction Operators: tutorials/02_reaction_operator.ipynb
+      - 3. Simulating CRNs (FLCA): tutorials/03_fock_lattice_cellular_automaton.ipynb
