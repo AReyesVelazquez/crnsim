@@ -30,13 +30,12 @@ from crnsim import CRN, sim_crn, plot_crn
 crn = CRN(
     species=["A", "B"],
     reactions=[
-        ("0", "A", 1.0),
-        ("A", "B", 0.1),
-        ("B", "0", 0.05),
+        ("A", "B", 0.5),
+        ("B", "A", 0.7),
     ],
 )
 
-data = sim_crn(crn, n0=(5, 0), t_max=20)
+data = sim_crn(crn, n0=(50, 0), t_max=5)
 plot_crn(data, species_idx=[0, 1], title_str="quickstart")
 ```
 
