@@ -16,6 +16,8 @@
         <link rel="prev" href="../01_introduction_to_crns/">
       
       
+        <link rel="next" href="../03_fock_lattice_cellular_automaton/">
+      
       
         
       
@@ -496,6 +498,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_fock_lattice_cellular_automaton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fock-lattice cellular automaton
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1361,7 +1391,9 @@ $$
 Here $p_\omega(t)$ is the probability that a single particle is in state $\omega$, and $k=\sum_\omega n_\omega$.</p>
 <p>We define ladder operators
 $$
-    \hat{p}_{\omega} = (k+1) p_{\omega}(t), \qquad \hat{x}_{\omega} = \frac{1}{k} \frac{\partial}{\partial p_{\omega}(t)},
+    \hat{p}_{\omega} := (k+1) p_{\omega}(t), 
+    \qquad 
+    \hat{x}_{\omega} := \frac{1}{k} \frac{\partial}{\partial p_{\omega}(t)},
 $$
 such that
 $$
@@ -1382,31 +1414,21 @@ where $[\hat{a}, \hat{b}] = \hat{a}\hat{b} - \hat{b}\hat{a}$.</p>
 $$</p>
 <p>define complex-level ladder operators</p>
 <p>$$
-    \hat P_i
-    =
-    \prod_{\omega=1}^{M}
-    \left[\hat p_\omega\right]^{Q_{\omega,i}},
-    \qquad
-    \hat X_i
-    =
-    \prod_{\omega=1}^{M}
-    \left[\hat x_\omega\right]^{Q_{\omega,i}}.
+    \hat{P}_i := \prod_{\omega=1}^{M} \left[\hat{p}_\omega\right]^{Q_{\omega,i}}, 
+    \qquad 
+    \hat{X}_i := \prod_{\omega=1}^{M} \left[\hat{x}_\omega\right]^{Q_{\omega,i}}.
 $$</p>
 <p>The coefficient reaction operator corresponding to this reaction is</p>
 <p>$$
-    \hat G_{i\to j} = \frac{z_{ij}}{\prod_{\omega=1}^{M} Q_{\omega,i}!} \hat P_i \left(\hat X_j - \hat X_i \right).
+    \hat{G}_{i\to j} = \frac{z_{ij}}{\prod_{\omega=1}^{M} Q_{\omega,i}!} \hat{P}_i \left(\hat{X}_j - \hat{X}_i \right).
 $$</p>
 <p>Acting on $\Psi_t$, this operator reproduces the gain and loss terms of the
 chemical master equation.</p>
 <p>For a network with several reactions,</p>
 <p>$$
-\hat G
-=
-\sum_{(i,j)\in\mathcal R}
-\hat G_{i\to j}.
+    \hat{G} = \sum_{(i,j)\in\mathcal R} \hat{G}_{i\to j}.
 $$</p>
-<p>In <code>crnsim</code>, the symbolic reaction operator and its adjoint can be obtained
-with <code>reactions_to_operator()</code>.</p>
+<p>In <code>crnsim</code>, the symbolic reaction operator can be obtained with <code>reactions_to_operator()</code>.</p>
 </div>
 </div>
 </div>
@@ -1432,15 +1454,12 @@ with <code>reactions_to_operator()</code>.</p>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">crnsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRN</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
 
-<span class="n">birth_death</span> <span class="o">=</span> <span class="n">CRN</span><span class="p">(</span>
-    <span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
-    <span class="n">reactions</span><span class="o">=</span><span class="p">[</span>
-        <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">),</span>
-        <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">),</span>
-    <span class="p">],</span>
-<span class="p">)</span>
+<span class="c1"># Birth-death / reversible conversion</span>
+<span class="n">birth_death</span> <span class="o">=</span> <span class="n">CRN</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
+                  <span class="n">reactions</span><span class="o">=</span><span class="p">[(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">),</span>
+                             <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">)])</span>
 
-<span class="n">G</span><span class="p">,</span> <span class="n">G_dagger</span> <span class="o">=</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">reactions_to_operator</span><span class="p">()</span>
+<span class="n">G</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">reactions_to_operator</span><span class="p">()</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Forward reaction operator G:"</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
@@ -1448,15 +1467,12 @@ with <code>reactions_to_operator()</code>.</p>
 <div class="clipboard-copy-txt" id="cell-1">from crnsim import CRN
 from IPython.display import display
 
-birth_death = CRN(
-    species=["A", "B"],
-    reactions=[
-        ("A", "B", 0.35),
-        ("B", "A", 0.70),
-    ],
-)
+# Birth-death / reversible conversion
+birth_death = CRN(species=["A", "B"],
+                  reactions=[("A", "B", 0.35),
+                             ("B", "A", 0.70)])
 
-G, G_dagger = birth_death.reactions_to_operator()
+G, _ = birth_death.reactions_to_operator()
 
 print("Forward reaction operator G:")
 display(G)</div>
@@ -1523,6 +1539,7 @@ $$</p>
     \mathbf{0}.
 $$</p>
 <p>Because off-diagonal entries are nonzero only between states connected by a single reaction, $\mathbf{G}$ is also the weighted adjacency matrix, or Kirchhoff matrix, of the reaction graph on the Fock lattice.</p>
+<p>In <code>crnsim</code>, <code>build_G</code> produces exactly this generator matrix:</p>
 </div>
 </div>
 </div>
@@ -1626,7 +1643,7 @@ $$</p>
     \Psi_t(\mathbf{m}) - \left( \sum_{\mathbf{m}\neq\mathbf{n}} r_{\mathbf{n}\to\mathbf{m}} \right) \Psi_t(\mathbf{n}).
 $$</p>
 <p>The first term collects probability flowing into state $\mathbf{n}$; the second collects probability flowing out.</p>
-<p>In <code>crnsim</code>, <code>build_G</code> produces exactly this generator matrix. The CME can be displayed symbolically with the method <code>cme_sym()</code></p>
+<p>In <code>crnsim</code>, the CME can be displayed symbolically with the method <code>cme_sym()</code>:</p>
 </div>
 </div>
 </div>
@@ -1676,26 +1693,52 @@ $\displaystyle dΨ/dt = - n_{A} z_{0} Ψ{\left(n_{A},n_{B} \right)} - n_{B} z_{1
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="adjoint-chemical-master-equation">Adjoint chemical master equation<a class="anchor-link" href="#adjoint-chemical-master-equation">¶</a></h2><p>The CME is the forward equation for the probability distribution:</p>
+<h2 id="adjoint-chemical-master-equation">Adjoint chemical master equation<a class="anchor-link" href="#adjoint-chemical-master-equation">¶</a></h2><p>To define the adjoint reaction operator, we first recall the flat inner product on coefficient functions over the Fock lattice:</p>
 <p>$$
-    \frac{\mathrm{d}}{\mathrm{d}t}\Psi_t = \hat G \Psi_t.
+\langle \Phi,\Psi\rangle = \sum_{\mathbf{n}\in\mathcal{F}_{\leq N}} \Phi(\mathbf{n})\,\Psi(\mathbf{n}).
 $$</p>
-<p>It has an adjoint equation,</p>
+<p>With respect to this inner product, the adjoints of the coefficient ladder operators $\hat{p}_\omega$ and $\hat{x}_\omega$ act as</p>
 <p>$$
-    \frac{\mathrm{d}}{\mathrm{d}t}\Phi_t = \hat G^\dagger \Phi_t,
+\hat{p}_\omega^\dagger \Phi(\mathbf{n}) = n_\omega\,\Phi(\mathbf{n}-\mathbf{e}_\omega),
+\qquad
+\hat{x}_\omega^\dagger \Phi(\mathbf{n}) = \Phi(\mathbf{n}+\mathbf{e}_\omega).
 $$</p>
-<p>where $\hat G^\dagger$ is the adjoint of the reaction operator with respect to the flat inner product on the Fock lattice.</p>
+<p>Thus $\hat{p}_\omega^\dagger$ removes one particle of species $\omega$, while $\hat{x}_\omega^\dagger$ adds one. They are not equal to $\hat{x}_\omega$ and $\hat{p}_\omega$ because the Fock basis is not orthonormal; the inner product carries the occupation-number multiplicity.</p>
+<p>For a complex $q_i$, write</p>
+<p>$$
+\hat{P}_i^\dagger = \prod_{\omega=1}^{M} \left[\hat{p}_\omega^\dagger\right]^{Q_{\omega,i}},
+\qquad
+\hat{X}_i^\dagger = \prod_{\omega=1}^{M} \left[\hat{x}_\omega^\dagger\right]^{Q_{\omega,i}}.
+$$</p>
+<p>The adjoint of the reaction operator is then</p>
+<p>$$
+\hat{G}_{i\to j}^\dagger = \frac{z_{ij}}{\prod_{\omega=1}^{M} Q_{\omega,i}!} \left(\hat{X}_j^\dagger - \hat{X}_i^\dagger \right) \hat{P}_i^\dagger.
+$$</p>
+<p>Note that the adjoint reaction operator is easier to interpret than the reaction operator:</p>
+<ul>
+<li>The term $\hat{X}_j^\dagger \hat{P}_i^\dagger$ describes the process of first annihilating complex $\mathbf{q}_i$ and then creating complex $\mathbf{q}_j$.</li>
+<li>The term $\hat{X}_i^\dagger \hat{P}_i^\dagger$ describes the process of first annihilating complex $\mathbf{q}_i$ and then creating the same complex $\mathbf{q}_i$.</li>
+</ul>
+<p>The CME is the forward equation for the probability distribution:</p>
+<p>$$
+\frac{\mathrm{d}}{\mathrm{d}t}\Psi_t = \hat{G} \Psi_t.
+$$</p>
+<p>Its adjoint equation is</p>
+<p>$$
+\frac{\mathrm{d}}{\mathrm{d}t}\Phi_t = \hat{G}^\dagger \Phi_t,
+$$</p>
+<p>where $\hat{G}^\dagger$ is the adjoint of the reaction operator with respect to the flat inner product on the Fock lattice.</p>
 <p>In many stochastic-process texts, this adjoint equation is called the <strong>backward Kolmogorov equation</strong>, while the CME is the <strong>forward Kolmogorov equation</strong>. The terminology can differ between communities, but the important point is that the two equations describe dual objects:</p>
 <ul>
 <li>the forward equation evolves the state distribution $\Psi_t$;</li>
 <li>the backward equation evolves functions of the state, such as observables, hitting probabilities, or moments.</li>
 </ul>
-<p>In <code>crnsim</code>, the adjoint/backward symbolic equation is obtained by passing <code>adjoint=True</code> to <code>cme_sym</code>.</p>
+<p>In <code>crnsim</code>, the symbolic reaction operator can be obtained with <code>reactions_to_operator()</code>:</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=15dbfe87-d6b1-48b7-b1e4-5fb49144a796">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0150381d-71e0-496f-b772-fb93621c3649">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -1713,9 +1756,61 @@ $$</p>
 </div>
 </clipboard-copy>
 </div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">G_dagger</span> <span class="o">=</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">reactions_to_operator</span><span class="p">()</span>
+<span class="n">display</span><span class="p">(</span><span class="n">G_dagger</span><span class="p">)</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-4">_, G_dagger = birth_death.reactions_to_operator()
+display(G_dagger)</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedLatex jp-OutputArea-output" data-mime-type="text/latex" tabindex="0">
+$\displaystyle z_{0} \left(- x_{dag A} + x_{dag B}\right) p_{dag A} + z_{1} \left(x_{dag A} - x_{dag B}\right) p_{dag B}$
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fec17c5f-4787-4248-baf0-6eaccdd0ba1d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In <code>crnsim</code>, the adjoint/backward symbolic equation is obtained by passing <code>adjoint=True</code> to <code>cme_sym</code>.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=59fb2f01-64f8-40a2-9b7c-6eca19539697">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-5">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">birth_death</span><span class="o">.</span><span class="n">cme_sym</span><span class="p">(</span><span class="n">adjoint</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-4">display(birth_death.cme_sym(adjoint=True))</div>
+<div class="clipboard-copy-txt" id="cell-5">display(birth_death.cme_sym(adjoint=True))</div>
 </div>
 </div>
 </div>
