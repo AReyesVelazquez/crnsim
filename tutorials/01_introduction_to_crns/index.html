@@ -1240,7 +1240,7 @@ Each $q_{i} = \sum_{\omega=1}^{M}Q_{\omega,i} S_{\omega}$ is a nonnegative integ
 <p>The set of complexes is inferred automatically from the highest-order complex appearing in the reactions.</p>
 <p>Here we define a simple two-species reversible conversion:</p>
 <p>$$
-A \xrightleftharpoons[0.70]{0.35} B.
+A \underset{0.70}{\overset{0.35}{\rightleftharpoons}} B.
 $$</p>
 </div>
 </div>
@@ -1326,7 +1326,7 @@ Reaction rates: [0.35 0.7 ]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=581b85ba-852b-49e2-8d07-9cb3ab2f04d0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d3045d5-6a75-47d6-8ad1-e564605def63">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -1336,10 +1336,63 @@ Reaction rates: [0.35 0.7 ]
 dictionary of results.</p>
 <p>We compare two descriptions of the same network:</p>
 <ul>
-<li><strong>FLCA</strong> propagates the full probability distribution on the Fock lattice;</li>
+<li><p><strong>Fock-Lattice Cellular Automaton</strong> (FLCA) is an exact integrator for the chemical master equation (CME) on a discrete lattice.</p>
+<p>CRNSim supports displaying the CME of the CRN we defined with the method <code>cme_sym()</code>, e.g.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2fc9c0e9-a78d-4a65-81c4-a80c825ed7fd">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-2">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">birth_death</span><span class="o">.</span><span class="n">cme_sym</span><span class="p">())</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-2">display(birth_death.cme_sym())</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedLatex jp-OutputArea-output" data-mime-type="text/latex" tabindex="0">
+$\displaystyle dΨ/dt = - n_{A} z_{0} Ψ{\left(n_{A},n_{B} \right)} - n_{B} z_{1} Ψ{\left(n_{A},n_{B} \right)} + z_{0} \left(n_{A} + 1\right) Ψ{\left(n_{A} + 1,n_{B} - 1 \right)} + z_{1} \left(n_{B} + 1\right) Ψ{\left(n_{A} - 1,n_{B} + 1 \right)}$
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=581b85ba-852b-49e2-8d07-9cb3ab2f04d0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
 <li><strong>MF</strong> integrates the deterministic mean-field ODEs.</li>
 </ul>
-<p>The initial condition is (n_0=(150,1)), and the simulation runs to (t_{\max}=5).</p>
+<p>The initial condition is $\mathbf{n}(0)=(150,1)$, and the simulation runs to $t_{\max}=5$.</p>
 </div>
 </div>
 </div>
@@ -1352,7 +1405,7 @@ dictionary of results.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-2">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-3">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -1369,7 +1422,7 @@ dictionary of results.</p>
                <span class="n">t_max</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
                <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"FLCA"</span><span class="p">,</span> <span class="s2">"MF"</span><span class="p">],)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-2">from crnsim import sim_crn
+<div class="clipboard-copy-txt" id="cell-3">from crnsim import sim_crn
 
 data = sim_crn(birth_death,
                n0=(150, 1),
@@ -1422,7 +1475,7 @@ while the lines show the FLCA mean and the mean-field solution.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-3">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-4">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -1436,7 +1489,7 @@ while the lines show the FLCA mean and the mean-field solution.</p>
 
 <span class="n">plot_crn</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">species_idx</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">title_str</span><span class="o">=</span><span class="s2">"SIR_intro"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3">from crnsim import plot_crn
+<div class="clipboard-copy-txt" id="cell-4">from crnsim import plot_crn
 
 plot_crn(data, species_idx=[0, 1], title_str="SIR_intro")</div>
 </div>
@@ -1472,7 +1525,7 @@ plot_crn(data, species_idx=[0, 1], title_str="SIR_intro")</div>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-4">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-5">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -1484,7 +1537,7 @@ plot_crn(data, species_idx=[0, 1], title_str="SIR_intro")</div>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-4"></div>
+<div class="clipboard-copy-txt" id="cell-5"></div>
 </div>
 </div>
 </div>
@@ -1499,7 +1552,7 @@ plot_crn(data, species_idx=[0, 1], title_str="SIR_intro")</div>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-5">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-6">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -1511,7 +1564,7 @@ plot_crn(data, species_idx=[0, 1], title_str="SIR_intro")</div>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"></div>
+<div class="clipboard-copy-txt" id="cell-6"></div>
 </div>
 </div>
 </div>
