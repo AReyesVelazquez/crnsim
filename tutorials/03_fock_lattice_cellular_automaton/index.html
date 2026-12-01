@@ -1380,7 +1380,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 $$</p>
 <p>where $\mathbf{G}$ is the finite generator matrix returned by <code>build_G</code>.</p>
 <p>This notebook turns that matrix equation into the <strong>Fock-lattice cellular automaton</strong> (FLCA): a deterministic, local update rule that evolves the full probability distribution on the lattice.</p>
-<h2 id="the-flca-update-rule">The FLCA update rule<a class="anchor-link" href="#the-flca-update-rule">¶</a></h2><p>For a small time step (\Delta t), the exact propagator</p>
+<h2 id="the-flca-update-rule">The FLCA update rule<a class="anchor-link" href="#the-flca-update-rule">¶</a></h2><p>For a small time step $\Delta t$, the exact propagator</p>
 <p>$$
     \boldsymbol{\Psi}(t+\Delta t) = e^{\mathbf{G}\Delta t}\boldsymbol{\Psi}(t)
 $$</p>
@@ -1724,14 +1724,16 @@ step 5: n_A marginals = [0.    0.    0.    0.    0.    0.009 0.061 0.197 0.333 0
 <span class="n">data</span> <span class="o">=</span> <span class="n">sim_crn</span><span class="p">(</span><span class="n">birth_death</span><span class="p">,</span>
                <span class="n">n0</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
                <span class="n">t_max</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
-               <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"FLCA"</span><span class="p">],)</span>
+               <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"FLCA"</span><span class="p">],</span>
+               <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-5">from crnsim import sim_crn
 
 data = sim_crn(birth_death,
                n0=(50, 0),
                t_max=5,
-               methods=["FLCA"],)</div>
+               methods=["FLCA"],
+               progress=False)</div>
 </div>
 </div>
 </div>
@@ -1745,12 +1747,6 @@ data = sim_crn(birth_death,
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Using dt = 0.0283 (176 steps) based on max rate = 35.00
 </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>FLCA:   0%|          | 0/177 [00:00&lt;?, ?it/s]</pre>
 </div>
 </div>
 </div>

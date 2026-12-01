@@ -1637,7 +1637,8 @@ $\displaystyle \left[\begin{matrix}\frac{d}{d t} \langle n_{B} \rangle\\\frac{d}
                <span class="n">n0</span><span class="o">=</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
                <span class="n">t_max</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
                <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"FLCA"</span><span class="p">,</span> <span class="s2">"Moments"</span><span class="p">],</span>
-               <span class="n">moment</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,)</span>
+               <span class="n">moment</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+               <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-4">from crnsim import sim_crn
 
@@ -1645,7 +1646,8 @@ data = sim_crn(birth_death,
                n0=(150, 1),
                t_max=5,
                methods=["FLCA", "Moments"],
-               moment = 1,)</div>
+               moment=1,
+               progress=False)</div>
 </div>
 </div>
 </div>
@@ -1659,12 +1661,6 @@ data = sim_crn(birth_death,
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Using dt = 0.0094 (533 steps) based on max rate = 105.70
 </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>FLCA:   0%|          | 0/534 [00:00&lt;?, ?it/s]</pre>
 </div>
 </div>
 </div>

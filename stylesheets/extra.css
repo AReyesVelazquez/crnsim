@@ -3,3 +3,18 @@
 .jp-MarkdownOutput p {
     text-align: justify;
 }
+
+/* Increase the global content width */
+.md-grid {
+    max-width: 80rem;
+}
+
+/* Also allow inner notebook content to use the extra space */
+.md-content__inner {
+    max-width: 100%;
+}
+
+/* Optional: prevent Jupyter notebook output from constraining width */
+.jp-Notebook {
+    max-width: 100%;
+}

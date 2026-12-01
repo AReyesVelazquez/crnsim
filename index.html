@@ -1313,7 +1313,7 @@ Compare FLCA, SSA, mean-field, and moment-closure results in a single figure.</p
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
 <clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-1">
@@ -1327,24 +1327,28 @@ Compare FLCA, SSA, mean-field, and moment-closure results in a single figure.</p
 </clipboard-copy>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">crnsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRN</span><span class="p">,</span> <span class="n">sim_crn</span><span class="p">,</span> <span class="n">plot_crn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
 
 <span class="n">sir</span> <span class="o">=</span> <span class="n">CRN</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">"S"</span><span class="p">,</span> <span class="s2">"I"</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">],</span>
           <span class="n">reactions</span><span class="o">=</span><span class="p">[(</span><span class="s2">"S*I"</span><span class="p">,</span> <span class="s2">"2I"</span><span class="p">,</span> <span class="mf">0.016</span><span class="p">),</span>
                      <span class="p">(</span><span class="s2">"I"</span><span class="p">,</span>  <span class="s2">"R"</span><span class="p">,</span> <span class="mf">0.125</span><span class="p">)])</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">sim_crn</span><span class="p">(</span><span class="n">sir</span><span class="p">,</span> <span class="n">n0</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">t_max</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">sim_crn</span><span class="p">(</span><span class="n">sir</span><span class="p">,</span> <span class="n">n0</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">t_max</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
 <span class="n">plot_crn</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> 
          <span class="n">species_idx</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> 
          <span class="n">stat_lines</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ca_cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">ca_alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
          <span class="n">flux</span><span class="o">=</span><span class="s2">"out"</span><span class="p">,</span> <span class="n">flux_cmap</span><span class="o">=</span><span class="s2">"inferno"</span><span class="p">,</span> <span class="n">flux_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-1">from crnsim import CRN, sim_crn, plot_crn
+from IPython.display import display
 
 sir = CRN(species=["S", "I", "R"],
           reactions=[("S*I", "2I", 0.016),
                      ("I",  "R", 0.125)])
 
-data = sim_crn(sir, n0=(50, 1, 0), t_max=50)
+data = sim_crn(sir, n0=(50, 1, 0), t_max=50, progress=False)
+
 plot_crn(data, 
          species_idx=[0, 1, 2], 
          stat_lines=True, ca_cmap="gray", ca_alpha=0.8,
@@ -1361,31 +1365,7 @@ plot_crn(data,
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Using dt = 0.0716 (698 steps) based on max rate = 13.83
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>FLCA:   0%|          | 0/699 [00:00&lt;?, ?it/s]</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Flux:   0%|          | 0/699 [00:00&lt;?, ?it/s]</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>SSA:   0%|          | 0/200 [00:00&lt;?, ?it/s]</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Plotting...
+Plotting...
 </pre>
 </div>
 </div>
@@ -1399,7 +1379,7 @@ plot_crn(data,
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8fcb3bc6-84f5-416d-9949-e26d81886487">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=26aa595e-213f-4aa1-b31c-a2f8ea724c02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
