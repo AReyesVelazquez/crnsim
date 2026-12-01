@@ -65,7 +65,7 @@ def flca_step(G, psi, dt):
     """
     return psi + dt * (G @ psi)
 
-def run_flca(crn, G, states, n0_idxs, t_max, dt, N_total):
+def run_flca(crn, G, states, n0_idxs, t_max, dt, N_total, progress):
     """
     Run the FLCA and sample 1D marginals, mean, and median over time.
 
@@ -88,6 +88,8 @@ def run_flca(crn, G, states, n0_idxs, t_max, dt, N_total):
         Time step of the FLCA update.
     N_total : int
         Maximum total particle number (defines the marginal axis size).
+    progress : bool
+        If True, show tqdm progress bars
 
     Returns
     -------
@@ -118,7 +120,7 @@ def run_flca(crn, G, states, n0_idxs, t_max, dt, N_total):
     ca_median = np.zeros((n_steps + 1, M))
     states_arr = np.array(states)
 
-    for step in tqdm(range(n_steps + 1), desc="FLCA"):
+    for step in tqdm(range(n_steps + 1), desc="FLCA", disable=not progress):
         for k in range(M):
             marginal = np.bincount(states_arr[:, k], weights=psi, minlength=N_total + 1)
             ca_1d[k, :, step] = marginal
@@ -131,7 +133,7 @@ def run_flca(crn, G, states, n0_idxs, t_max, dt, N_total):
     return {"ca_1d": ca_1d, "mean": ca_mean, "median": ca_median}
 
 
-def run_flux(crn, G, states, n0_idxs, t_max, dt, N_total):
+def run_flux(crn, G, states, n0_idxs, t_max, dt, N_total, progress):
     """
     Compute time-dependent in-flux and out-flux attractors on the Fock
     lattice, projected to 1D marginals per species.
@@ -161,6 +163,8 @@ def run_flux(crn, G, states, n0_idxs, t_max, dt, N_total):
         Time step of the FLCA update.
     N_total : int
         Maximum total particle number.
+    progress : bool
+        If True, show tqdm progress bars
 
     Returns
     -------
@@ -199,7 +203,7 @@ def run_flux(crn, G, states, n0_idxs, t_max, dt, N_total):
     F_in  = np.zeros((M, N_total + 1, n_steps + 1))
     F_out = np.zeros((M, N_total + 1, n_steps + 1))
 
-    for step in tqdm(range(n_steps + 1), desc="Flux"):
+    for step in tqdm(range(n_steps + 1), desc="Flux", disable=not progress):
         weighted_in  = psi * f_in
         weighted_out = psi * f_out
 
@@ -280,7 +284,7 @@ def ssa_step(G_t, states, state_index, current_idx, rng=None):
     # Fallback (should not be reached)
     return dt, current_idx
 
-def run_ssa(crn, G_t, states, index, n0_idx, t_max, n_ssa, rng_seed, t_grid):
+def run_ssa(crn, G_t, states, index, n0_idx, t_max, n_ssa, rng_seed, t_grid, progress):
     """
     Run SSA trajectories and sample the mean and median on t_grid.
 
@@ -305,6 +309,8 @@ def run_ssa(crn, G_t, states, index, n0_idx, t_max, n_ssa, rng_seed, t_grid):
         Seed for the random number generator.
     t_grid : ndarray
         Times at which each trajectory is sampled.
+    progress : bool
+        If True, shows tqdm progress bars
 
     Returns
     -------
@@ -321,7 +327,7 @@ def run_ssa(crn, G_t, states, index, n0_idx, t_max, n_ssa, rng_seed, t_grid):
     rng = np.random.default_rng(rng_seed)
     ssa_times, ssa_states = [], []
     
-    for _ in tqdm(range(n_ssa), desc="SSA"):
+    for _ in tqdm(range(n_ssa), desc="SSA", disable=not progress):
         t, current_idx = 0.0, n0_idx
         traj_t, traj_s = [0.0], [states[current_idx]]
         while t < t_max:
@@ -424,7 +430,7 @@ def run_moments(crn, n0, t_max, t_grid, moment=2, clip_negative=True):
 
 def sim_crn(crn, n0, t_max, n_ssa=200, rng_seed=42, N_max=None,
             methods=["FLCA", "Flux", "SSA", "MF", "Moments"],
-            dt_override=None, moment=2):
+            dt_override=None, moment=2, progress=True):
     """
     Run a unified simulation of a CRN and collect the results for plotting.
 
@@ -452,6 +458,8 @@ def sim_crn(crn, n0, t_max, n_ssa=200, rng_seed=42, N_max=None,
         Force a specific dt for the FLCA update.
     moment : int
         Order of the moment expansion for the "Moments" method.
+    progress : bool
+        If True, show progress bars for FLCA, Flux, and SSA. Default is True.
 
     Returns
     -------
@@ -515,13 +523,13 @@ def sim_crn(crn, n0, t_max, n_ssa=200, rng_seed=42, N_max=None,
     if "MF" in methods:
         data["mf_res"] = run_mf(crn, n0_single, t_max, t_grid, N_total)
     if "FLCA" in methods:
-        data["ca_res"] = run_flca(crn, G, states, n0_idxs, t_max, dt, N_total)
+        data["ca_res"] = run_flca(crn, G, states, n0_idxs, t_max, dt, N_total, progress)
     if "Flux" in methods:
-        data["flux_res"] = run_flux(crn, G, states, n0_idxs, t_max, dt, N_total)
+        data["flux_res"] = run_flux(crn, G, states, n0_idxs, t_max, dt, N_total, progress)
     if "SSA" in methods:
         data["ssa_res"] = run_ssa(crn, G_t, states, index, n0_idx_single,
-                                  t_max, n_ssa, rng_seed, t_grid)
+                                  t_max, n_ssa, rng_seed, t_grid, progress)
     if "Moments" in methods:
         data["mom_res"] = run_moments(crn, n0_single, t_max, t_grid, moment=moment)
-
+    
     return data
