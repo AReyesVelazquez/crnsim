@@ -1505,12 +1505,10 @@ Plotting...
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="the-friendship-paradox-on-the-fock-lattice">The friendship paradox on the Fock lattice<a class="anchor-link" href="#the-friendship-paradox-on-the-fock-lattice">¶</a></h2><p>For each state $\mathbf{n}$, define the incoming flux</p>
+<h2 id="the-friendship-paradox-on-the-fock-lattice">The friendship paradox on the Fock lattice<a class="anchor-link" href="#the-friendship-paradox-on-the-fock-lattice">¶</a></h2><p>For each state $\mathbf{n}$, define the incoming and outgoing flux:</p>
 <p>$$
     f_{\mathrm{in}}(\mathbf{n}) = \sum_{\mathbf{m}\neq \mathbf{n}} r_{\mathbf{m}\to \mathbf{n}},
-$$</p>
-<p>and the outgoing flux</p>
-<p>$$
+    \qquad
     f_{\mathrm{out}}(\mathbf{n}) = \sum_{\mathbf{m}\neq \mathbf{n}} r_{\mathbf{n}\to \mathbf{m}}.
 $$</p>
 <p>In vector form,</p>
@@ -1519,22 +1517,22 @@ $$</p>
     \qquad
     \mathbf{f}_{\mathrm{out}} = \mathbf{A}\mathbf{1},
 $$</p>
-<p>where $\mathbf{A} = \mathbf{G}-\mathrm{diag}(\mathbf{G})$ is the off-diagonal adjacency matrix and $\mathbf{1}$ is the all-ones vector.</p>
-<p>The second moments of the incoming and outgoing flux distributions are $\|\mathbf{f}_{\mathrm{in}}\|^2 = \sum_{\mathbf{n}} f_{\mathrm{in}}(\mathbf{n})^2$ and $\|\mathbf{f}_{\mathrm{out}}\|^2 = \sum_{\mathbf{n}} f_{\mathrm{out}}(\mathbf{n})^2$. Since the variance of any real-valued quantity is non-negative,
-$$
-    \|\mathbf{f}_{\mathrm{in}}\|^2 - \frac{F_{\mathrm{tot}}^2}{|\mathcal{F}_{\leq N}|} \geq 0,
+<p>where $\mathbf{A} = \mathbf{G}-\mathrm{diag}(\mathbf{G})$ and $\mathbf{1}$ is the all-ones vector.</p>
+<p>Let $\bar f$ be the average flux per state, and let $\langle f\rangle_{\mathrm{flux}}$ be the flux-weighted average. Since the variance of any real-valued quantity is non-negative, the flux-weighted averages satisfy</p>
+<p>$$
+    \langle f_{\mathrm{in}}\rangle_{\mathrm{flux}} \geq \bar f,
     \qquad
-    \|\mathbf{f}_{\mathrm{out}}\|^2 - \frac{F_{\mathrm{tot}}^2}{|\mathcal{F}_{\leq N}|} \geq 0.
-$$
-Defining the average flux per state $\bar{f} = F_{\mathrm{tot}}/|\mathcal{F}_{\leq N}|$ and the flux-weighted averages $\langle f_{\mathrm{in}} \rangle_{\mathrm{flux}} = \|\mathbf{f}_{\mathrm{in}}\|^2/F_{\mathrm{tot}}$, $\langle f_{\mathrm{out}} \rangle_{\mathrm{flux}} = \|\mathbf{f}_{\mathrm{out}}\|^2/F_{\mathrm{tot}}$, these inequalities become
-$$
-    \langle f_{\mathrm{in}} \rangle_{\mathrm{flux}} \geq \bar{f},
-    \qquad
-    \langle f_{\mathrm{out}} \rangle_{\mathrm{flux}} \geq \bar{f}.
-$$
-Thus a state sampled proportionally to how often it participates in reactions tends to have a higher flux than a state sampled uniformly from the lattice. This is the <em>chemical reaction network analogue of the friendship paradox</em>: your neighbours in the reaction graph, those states you can transition to, or transitioned from, in a single reaction, tend to be more <em>popular</em> than you are.</p>
-<p>The <strong>flux paradox</strong> says that a state reached by following an SSA transition tends to have higher incoming flux than a uniformly sampled state. Equivalently, SSA visit frequencies are weighted by the outgoing flux, not by the stationary probability alone.</p>
-<p>In a stationary CRN, the SSA time-averaged histogram still converges to the stationary distribution $\pi$, but the sequence of jumps samples a flux-weighted distribution. This distinction is important: rare but long-lived states may appear frequently in time averages, while high-flux states are over-sampled among transitions.</p>
+    \langle f_{\mathrm{out}}\rangle_{\mathrm{flux}} \geq \bar f.
+$$</p>
+<p>Thus a state sampled proportionally to how often it participates in reactions tends to have higher flux than a state uniformly sampled from $\Psi_t$.</p>
+<p>This is the CRN analogue of the <strong>friendship paradox</strong>: if you think of yourself as an average state, with average flux, the neighbours you can transition to or come from tend to be more active (have higher flux) than you.</p>
+<p>The <strong>flux paradox</strong> is the practical consequence for SSA:</p>
+<ul>
+<li>SSA samples the correct probability distribution in the long-time average.</li>
+<li>But the sequence of SSA jumps over-samples high-flux states.</li>
+<li>Low-flux, long-lived states are rare among transitions even when they contribute to time-averaged occupation.</li>
+</ul>
+<p>In a stationary CRN, the time-averaged SSA histogram converges to $\pi$, while the jump sequence samples a flux-weighted distribution.</p>
 <h2 id="computing-flux-attractors-with-crnsim">Computing flux attractors with <code>crnsim</code><a class="anchor-link" href="#computing-flux-attractors-with-crnsim">¶</a></h2><p><code>run_flux</code> computes the projected one-dimensional incoming and outgoing flux attractors over time.</p>
 <ul>
 <li><code>F_in</code>  : projected incoming flux</li>
