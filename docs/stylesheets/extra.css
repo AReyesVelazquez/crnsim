@@ -1,0 +1,5 @@
+/* Justify text inside notebook Markdown cells rendered by mkdocs-jupyter */
+.jp-RenderedMarkdown p,
+.jp-MarkdownOutput p {
+    text-align: justify;
+}
