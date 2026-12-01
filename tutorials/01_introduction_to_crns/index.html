@@ -25,11 +25,14 @@
     
     
       
-        <title>Chemical reaction networks - CRNSim</title>
+        <title>Introduction to chemical reaction networks - CRNSim</title>
       
     
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -48,6 +51,8 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -57,7 +62,14 @@
   </head>
   
   
-    <body dir="ltr">
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -66,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#chemical-reaction-networks" class="md-skip">
+        <a href="#introduction-to-chemical-reaction-networks" class="md-skip">
           Skip to content
         </a>
       
@@ -102,12 +114,38 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Chemical reaction networks
+              Introduction to chemical reaction networks
             
           </span>
         </div>
       </div>
     </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
     
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
@@ -317,7 +355,7 @@
   <span class="md-ellipsis">
     
   
-    Chemical reaction networks
+    Introduction to chemical reaction networks
   
 
     
@@ -335,7 +373,7 @@
   <span class="md-ellipsis">
     
   
-    Chemical reaction networks
+    Introduction to chemical reaction networks
   
 
     
@@ -1268,7 +1306,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="chemical-reaction-networks">Chemical reaction networks<a class="anchor-link" href="#chemical-reaction-networks">¶</a></h1><p><strong>Chemical reaction networks</strong> (CRNs) are many-body systems where the composite particles:</p>
+<h1 id="introduction-to-chemical-reaction-networks">Introduction to chemical reaction networks<a class="anchor-link" href="#introduction-to-chemical-reaction-networks">¶</a></h1><p><strong>Chemical reaction networks</strong> (CRNs) are many-body systems where the composite particles:</p>
 <ul>
 <li>can be in one of $M$ available single-particle states;</li>
 <li>are homogeneously mixed in a reservoir;</li>
@@ -1287,7 +1325,11 @@ Each $q_{i} = \sum_{\omega=1}^{M}Q_{\omega,i} S_{\omega}$ is a nonnegative integ
 <li><p>$\mathcal{R} = \{(i,j) \mid q_i, q_j \in \mathcal{Q}^{(p)}, \ i \neq j\}$ is the set of directed reactions, where each ordered pair $(i,j)$ represents the transformation of complex $q_i$ into complex $q_j$. We denote the number of reactions by $|\mathcal{R}| = R$.</p>
 </li>
 </ul>
-<h2 id="forward-problem-of-chemical-reaction-networks">Forward problem of chemical reaction networks<a class="anchor-link" href="#forward-problem-of-chemical-reaction-networks">¶</a></h2><p>Given a CRN $\left(\mathcal{S},\mathcal{Q}^{(p)},\mathcal{R}\right)$ together with initial occupation numbers $\mathbf{n}(t_0=0) = \left( n_{1}(0), n_{2}(0), \ldots n_{M}(0) \right)$, find the probability distribution of states of the system at all times $t&gt;0$, denoted $\Psi(\mathbf{n},t)$.</p>
+<h2 id="forward-problem-of-chemical-reaction-networks">Forward problem of chemical reaction networks<a class="anchor-link" href="#forward-problem-of-chemical-reaction-networks">¶</a></h2><p>Given a CRN $\left(\mathcal{S},\mathcal{Q}^{(p)},\mathcal{R}\right)$ together with initial occupation numbers
+$$
+    \mathbf{n}(t_0=0) = \left[n_{1}(0), n_{2}(0), \ldots n_{M}(0) \right]^{T},
+$$
+find the probability distribution of states of the system at all times $t&gt;0$, denoted $\Psi(\mathbf{n},t)$.</p>
 <h3 id="defining-a-crn">Defining a CRN<a class="anchor-link" href="#defining-a-crn">¶</a></h3><p>To define a CRN, we only need to provide:</p>
 <ul>
 <li>a list of <strong>species labels</strong>;</li>
@@ -1393,7 +1435,7 @@ Reaction rates: [0.35 0.7 ]
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="symbolic-equations">Symbolic equations<a class="anchor-link" href="#symbolic-equations">¶</a></h3><p>We compare two descriptions of the same network:</p>
 <ul>
-<li><strong>Fock-Lattice Cellular Automaton</strong> (FLCA) propagates the full probability distribution of the CME on a finite Fock lattice. The symbolic CME can be inspected with <code>cme_sym()</code>:</li>
+<li><strong>Fock-Lattice Cellular Automaton</strong> (FLCA) propagates the full probability distribution of the chemical master equation (CME) on a finite Fock lattice. The symbolic CME can be inspected with <code>cme_sym()</code>:</li>
 </ul>
 </div>
 </div>
