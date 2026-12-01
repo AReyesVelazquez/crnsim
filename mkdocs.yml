@@ -37,9 +37,8 @@ extra_css:
   - stylesheets/extra.css
 
 nav:
-  - Home: index.md
+  - Home: index.ipynb
   - Getting started: getting_started.md
   - Tutorials:
       - 1. Introduction to CRNs: tutorials/01_introduction_to_crns.ipynb
       - 2. Simulating CRNs: tutorials/02_reaction_operator.ipynb
-      
