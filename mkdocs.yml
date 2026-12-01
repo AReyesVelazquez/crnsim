@@ -25,6 +25,9 @@ plugins:
 markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
+  - pymdownx.highlight:
+      use_pygments: true
+  - pymdownx.superfences
 
 extra_javascript:
   - javascripts/mathjax.js
