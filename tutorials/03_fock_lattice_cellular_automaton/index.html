@@ -545,7 +545,7 @@
   <span class="md-ellipsis">
     
   
-    Stochastic simulation and the flux paradox
+    Fluxes, stochastic simulation, and the friendship paradox
   
 
     
@@ -1404,24 +1404,22 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="fock-lattice-cellular-automaton">Fock-lattice cellular automaton<a class="anchor-link" href="#fock-lattice-cellular-automaton">¶</a></h1><p>In the previous notebook, we saw that the chemical master equation on a finite Fock lattice can be written as</p>
 <p>$$
-    \frac{\mathrm{d}}{\mathrm{d}t}\boldsymbol{\Psi}(t)
-    =
-    \mathbf{G}\,\boldsymbol{\Psi}(t),
+    \frac{\mathrm{d}}{\mathrm{d}t}\boldsymbol{\Psi}(t) = \mathbf{G}\,\boldsymbol{\Psi}(t),
 $$</p>
 <p>where $\mathbf{G}$ is the finite generator matrix returned by <code>build_G</code>.</p>
 <p>This notebook turns that matrix equation into the <strong>Fock-lattice cellular automaton</strong> (FLCA): a deterministic, local update rule that evolves the full probability distribution on the lattice.</p>
-<h2 id="the-flca-update-rule">The FLCA update rule<a class="anchor-link" href="#the-flca-update-rule">¶</a></h2><p>For a small time step $\Delta t$, the exact propagator</p>
+<h2 id="the-flca-update-rule">The FLCA update rule<a class="anchor-link" href="#the-flca-update-rule">¶</a></h2><p>For a small time step $\Delta t$, the exact propagator is</p>
 <p>$$
-    \boldsymbol{\Psi}(t+\Delta t) = e^{\mathbf{G}\Delta t}\boldsymbol{\Psi}(t)
+    \boldsymbol{\Psi}(t+\Delta t) = e^{\mathbf{G}\Delta t} \boldsymbol{\Psi}(t).
 $$</p>
-<p>can be approximated by the first-order Euler step</p>
+<p>A first-order Euler approximation gives</p>
 <p>$$
-    \boldsymbol{\Psi}(t+\Delta t) \approx \left[\mathbf{I}_{\mathcal{F}_{\leq N}} + \mathbf{G}\,\Delta t \right] \boldsymbol{\Psi}(t)
+    \boldsymbol{\Psi}(t+\Delta t) \approx \left[\mathbf{I}_{\mathcal{F}_{\leq N}} + \mathbf{G}\,\Delta t \right] \boldsymbol{\Psi}(t),
 $$</p>
-<p>where $\mathbf{I}_{\mathcal{F}_{\leq N}} \in \mathbb{R}^{|\mathcal{F}_{\leq N}| \times |\mathcal{F}_{\leq N}|}$ is an identity matrix.</p>
+<p>where $\mathbf{I}_{\mathcal{F}_{\leq N}}$ is the identity matrix on $\mathbb{R}^{|\mathcal{F}_{\leq N}| \times |\mathcal{F}_{\leq N}|}$.</p>
 <p>Because $\mathbf{G}$ has nonzero off-diagonal entries only between states connected by a single reaction, this update is local on the Fock lattice. Each point $\mathbf{n}$ exchanges probability only with its reaction neighbours.</p>
-<p>This is the FLCA update rule used by the method <code>sim_crn(methods=["FLCA"])</code>.</p>
-<h2 id="a-reversible-conversion-example">A reversible conversion example<a class="anchor-link" href="#a-reversible-conversion-example">¶</a></h2><p>We use the same birth–death/reversible conversion network as before:</p>
+<p>This is the FLCA update rule used by <code>sim_crn(methods=["FLCA"])</code>.</p>
+<h2 id="a-reversible-conversion-example">A reversible conversion example<a class="anchor-link" href="#a-reversible-conversion-example">¶</a></h2><p>We use the same birth-death/reversible conversion network as before:</p>
 <p>$$
     A \underset{0.70}{\overset{0.35}{\rightleftharpoons}} B.
 $$</p>
@@ -1430,7 +1428,7 @@ $$</p>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=71768ece-64ea-4c80-b45d-b4f1930131d1">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3cbc0a72-2bb6-4dd8-bc9a-524034bd93e4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -1463,7 +1461,13 @@ $$</p>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Number of Fock states:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">states</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"First states in total-order:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">states</span><span class="p">[:</span><span class="mi">10</span><span class="p">])</span>
+
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Generator shape:"</span><span class="p">,</span> <span class="n">G_mat</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Nonzeros:"</span><span class="p">,</span> <span class="n">G_mat</span><span class="o">.</span><span class="n">nnz</span><span class="p">)</span>
+
+<span class="c1"># Check probability conservation</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Max column-sum deviation:"</span><span class="p">,</span>
+      <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G_mat</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">())))</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-1">from crnsim import CRN
 import numpy as np
@@ -1480,7 +1484,13 @@ G_mat, states, state_index = birth_death.build_G(N_total)
 print("Number of Fock states:", len(states))
 print("First states in total-order:")
 print(states[:10])
-print("\nGenerator shape:", G_mat.shape)</div>
+
+print("\nGenerator shape:", G_mat.shape)
+print("Nonzeros:", G_mat.nnz)
+
+# Check probability conservation
+print("Max column-sum deviation:",
+      np.max(np.abs(np.asarray(G_mat.sum(axis=0)).ravel())))</div>
 </div>
 </div>
 </div>
@@ -1497,6 +1507,8 @@ First states in total-order:
 [(0, 0), (0, 1), (1, 0), (0, 2), (1, 1), (2, 0), (0, 3), (1, 2), (2, 1), (3, 0)]
 
 Generator shape: (66, 66)
+Nonzeros: 175
+Max column-sum deviation: 4.440892098500626e-16
 </pre>
 </div>
 </div>
@@ -1504,72 +1516,23 @@ Generator shape: (66, 66)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b65bdb8-3c4f-420c-a655-11137d43cd2e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e041341e-2fe8-43fb-85e0-41d43f4b5dcf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>The state vector is indexed by <code>states</code>. The columns of <code>G_mat</code> sum to zero, so total probability is conserved.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3b3b8478-4ea3-4d2a-bec4-22ef28b08420">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="CodeMirror cm-s-jupyter">
-<div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-2">
-<div>
-<span class="notice" hidden="">Copied!</span>
-<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
-<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
-</svg>
-</div>
-</clipboard-copy>
-</div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Check probability conservation</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Max column-sum deviation:"</span><span class="p">,</span>
-      <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G_mat</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">())))</span>
-</pre></div>
-<div class="clipboard-copy-txt" id="cell-2"># Check probability conservation
-print("Max column-sum deviation:",
-      np.max(np.abs(np.asarray(G_mat.sum(axis=0)).ravel())))</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Max column-sum deviation: 4.440892098500626e-16
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e42146e-4f22-415a-8522-5c26466dd101">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="one-step-by-hand">One step by hand<a class="anchor-link" href="#one-step-by-hand">¶</a></h2><p>Start from a deterministic initial state</p>
 <p>$$
     \mathbf{n}_0=(10,0),
 $$</p>
 <p>so that $\Psi_0(\mathbf{n}_0)=1$ and $\Psi_0(\mathbf{n})=0$ elsewhere.</p>
+<p>The one-dimensional marginal for species $A$ is obtained by summing the full distribution over all other species. For a two-species system with total population at most $N$, this gives</p>
+<p>$$
+    P_A(n_A) = \sum_{n_B} \Psi_t(n_A,n_B),
+$$</p>
+<p>where the sum runs over all values of $n_B$ compatible with the truncation.</p>
 <p>Choose the time step as</p>
 <p>$$
     \Delta t = \frac{0.99}{\max_{\mathbf{n}}\,|G_{\mathbf{n},\mathbf{n}}|}.
@@ -1584,10 +1547,10 @@ $$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-3">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-2">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -1609,7 +1572,7 @@ $$</p>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max_rate = </span><span class="si">{</span><span class="n">max_rate</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dt       = </span><span class="si">{</span><span class="n">dt</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># Locate the initial state
+<div class="clipboard-copy-txt" id="cell-2"># Locate the initial state
 n0 = (10, 0)
 psi = np.zeros(len(states))
 psi[state_index[n0]] = 1.0
@@ -1639,27 +1602,16 @@ dt       = 0.141429
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd3f7f44-6e34-48e7-82dc-f685afd78d73">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Perform five FLCA steps and inspect the one-dimensional marginal distribution for species $A$.</p>
-</div>
-</div>
-</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c64fb977-564e-40ae-b8b5-3b970c7b09b0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-4">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-3">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -1679,10 +1631,12 @@ dt       = 0.141429
 <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
     <span class="n">marg_A</span> <span class="o">=</span> <span class="n">marginal_A</span><span class="p">(</span><span class="n">psi</span><span class="p">,</span> <span class="n">N_total</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"step </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2">: n_A marginals ="</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">marg_A</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sum of probabilities on n_A marginals: "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">marg_A</span><span class="p">),</span><span class="mi">3</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"probability conservation satisfied:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">marg_A</span><span class="p">),</span><span class="mi">7</span><span class="p">)</span><span class="o">==</span><span class="mf">1.0</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">step</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">:</span>
         <span class="n">psi</span> <span class="o">=</span> <span class="n">psi</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="p">(</span><span class="n">G_mat</span> <span class="o">@</span> <span class="n">psi</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-4">states_arr = np.array(states)
+<div class="clipboard-copy-txt" id="cell-3">states_arr = np.array(states)
 
 def marginal_A(psi_vec, N):
     return np.bincount(states_arr[:, 0],
@@ -1692,6 +1646,8 @@ def marginal_A(psi_vec, N):
 for step in range(6):
     marg_A = marginal_A(psi, N_total)
     print(f"step {step}: n_A marginals =", np.round(marg_A, 3))
+    print(f"sum of probabilities on n_A marginals: ", np.round(np.sum(marg_A),3))
+    print(f"probability conservation satisfied:", np.round(np.sum(marg_A),7)==1.0)
     if step &lt; 5:
         psi = psi + dt * (G_mat @ psi)</div>
 </div>
@@ -1706,11 +1662,23 @@ for step in range(6):
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>step 0: n_A marginals = [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1.]
+sum of probabilities on n_A marginals:  1.0
+probability conservation satisfied: True
 step 1: n_A marginals = [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.495 0.505]
+sum of probabilities on n_A marginals:  1.0
+probability conservation satisfied: True
 step 2: n_A marginals = [0.    0.    0.    0.    0.    0.    0.    0.    0.221 0.475 0.304]
+sum of probabilities on n_A marginals:  1.0
+probability conservation satisfied: True
 step 3: n_A marginals = [0.    0.    0.    0.    0.    0.    0.    0.087 0.301 0.411 0.201]
+sum of probabilities on n_A marginals:  1.0
+probability conservation satisfied: True
 step 4: n_A marginals = [0.    0.    0.    0.    0.    0.    0.03  0.15  0.331 0.346 0.142]
+sum of probabilities on n_A marginals:  1.0
+probability conservation satisfied: True
 step 5: n_A marginals = [0.    0.    0.    0.    0.    0.009 0.061 0.197 0.333 0.293 0.106]
+sum of probabilities on n_A marginals:  1.0
+probability conservation satisfied: True
 </pre>
 </div>
 </div>
@@ -1724,7 +1692,7 @@ step 5: n_A marginals = [0.    0.    0.    0.    0.    0.009 0.061 0.197 0.333 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Notice how the probability mass starts at $n_A=10$ and spreads over the lattice. The two rates are different, so the distribution is pulled toward a non-symmetric stationary shape.</p>
+<p>Notice how the probability mass starts at $n_A=10$ and spreads over the lattice with each step, but remaining normalised throughout the evolution of the system. The two rates are different, so the distribution is pulled toward a non-symmetric stationary shape.</p>
 <h2 id="running-an-flca-simulation">Running an FLCA simulation<a class="anchor-link" href="#running-an-flca-simulation">¶</a></h2><p>Manually looping the update is instructive, but <code>sim_crn</code> provides a convenient wrapper.</p>
 <p>We now run a larger simulation with a longer time horizon.</p>
 </div>
@@ -1736,10 +1704,10 @@ step 5: n_A marginals = [0.    0.    0.    0.    0.    0.009 0.061 0.197 0.333 0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-5">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-4">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -1757,7 +1725,7 @@ step 5: n_A marginals = [0.    0.    0.    0.    0.    0.009 0.061 0.197 0.333 0
                <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"FLCA"</span><span class="p">],</span>
                <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5">from crnsim import sim_crn
+<div class="clipboard-copy-txt" id="cell-4">from crnsim import sim_crn
 
 data = sim_crn(birth_death,
                n0=(50, 0),
@@ -1791,9 +1759,9 @@ data = sim_crn(birth_death,
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>The returned dictionary contains the one-dimensional marginals, the mean, and the median of each species over time:</p>
 <ul>
-<li><code>data["ca_res"]["ca_1d"]</code>  — shape $(M, N+1, n_{\mathrm{steps}}+1)$</li>
-<li><code>data["ca_res"]["mean"]</code>   — shape $(n_{\mathrm{steps}}+1, M)$</li>
-<li><code>data["ca_res"]["median"]</code> — shape $(n_{\mathrm{steps}}+1, M)$</li>
+<li><code>data["ca_res"]["ca_1d"]</code> — shape $(M, N+1, n_{\mathrm{steps}}+1)$;</li>
+<li><code>data["ca_res"]["mean"]</code> — shape $(n_{\mathrm{steps}}+1, M)$;</li>
+<li><code>data["ca_res"]["median"]</code> — shape $(n_{\mathrm{steps}}+1, M)$.</li>
 </ul>
 </div>
 </div>
@@ -1804,10 +1772,10 @@ data = sim_crn(birth_death,
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-6">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-5">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -1821,7 +1789,7 @@ data = sim_crn(birth_death,
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Simulation dt:"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">"dt"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Number of time steps:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"t_grid"</span><span class="p">]))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-6">print("Keys in data:", list(data.keys()))
+<div class="clipboard-copy-txt" id="cell-5">print("Keys in data:", list(data.keys()))
 print("Simulation dt:", data["dt"])
 print("Number of time steps:", len(data["t_grid"]))</div>
 </div>
@@ -1861,10 +1829,10 @@ Number of time steps: 177
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
-<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-7">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-6">
 <div>
 <span class="notice" hidden="">Copied!</span>
 <svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
@@ -1880,7 +1848,7 @@ Number of time steps: 177
          <span class="n">species_idx</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
          <span class="n">title_str</span><span class="o">=</span><span class="s2">"flca_birth_death"</span><span class="p">,)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-7">from crnsim import plot_crn
+<div class="clipboard-copy-txt" id="cell-6">from crnsim import plot_crn
 
 plot_crn(data,
          species_idx=[0, 1],
@@ -1923,7 +1891,7 @@ plot_crn(data,
 <li>The update is a first-order Euler step:</li>
 </ul>
 <p>$$
-    \boldsymbol{\Psi}(t+\Delta t) \approx \left[\mathbf{I}_{\mathcal{F}_{\leq N}} + \mathbf{G}\,\Delta t \right] \boldsymbol{\Psi}(t)
+    \boldsymbol{\Psi}(t+\Delta t) \approx \left[ \mathbf{I}_{\mathcal{F}_{\leq N}} + \mathbf{G}\,\Delta t \right] \boldsymbol{\Psi}(t).
 $$</p>
 <ul>
 <li>For small time steps, the update is local and deterministic.</li>
@@ -1931,7 +1899,7 @@ $$</p>
 <li><code>sim_crn(methods=["FLCA"])</code> runs the full FLCA simulation.</li>
 <li><code>plot_crn</code> visualises the one-dimensional marginals and their statistics.</li>
 </ul>
-<p>In the next notebook, we compare FLCA with stochastic simulation and mean-field approximations.</p>
+<p>In the next notebook, we compare FLCA with Gillespie’s stochastic simulation algorithm.</p>
 </div>
 </div>
 </div>

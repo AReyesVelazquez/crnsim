@@ -2,26 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://areyesvelazquez.github.io/crnsim/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://areyesvelazquez.github.io/crnsim/getting_started/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://areyesvelazquez.github.io/crnsim/tutorials/01_introduction_to_crns/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://areyesvelazquez.github.io/crnsim/tutorials/02_reaction_operator/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://areyesvelazquez.github.io/crnsim/tutorials/03_fock_lattice_cellular_automaton/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
          <loc>https://areyesvelazquez.github.io/crnsim/tutorials/04_ssa_and_flux_paradox/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://areyesvelazquez.github.io/crnsim/tutorials/05_mean_field_and_moment_closures/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://areyesvelazquez.github.io/crnsim/tutorials/Old_04/</loc>
+         <lastmod>2026-12-02</lastmod>
     </url>
 </urlset>

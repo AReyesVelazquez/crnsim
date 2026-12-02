@@ -545,7 +545,7 @@
   <span class="md-ellipsis">
     
   
-    Stochastic simulation and the flux paradox
+    Fluxes, stochastic simulation, and the friendship paradox
   
 
     
@@ -1402,59 +1402,82 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="reaction-operator-and-the-chemical-master-equation">Reaction operator and the chemical master equation<a class="anchor-link" href="#reaction-operator-and-the-chemical-master-equation">¶</a></h1><h2 id="fock-lattice">Fock lattice<a class="anchor-link" href="#fock-lattice">¶</a></h2><p>The <strong>Fock-lattice cellular automaton</strong> interpretation of chemical reaction networks approaches CRNs as discrete, stochastic systems. Let $N$ be the total number of particles in the reservoir at some time $t$. The occupation-number lattice
-$$
-    \mathcal{F}_{\leq N} = \left\{ \mathbf{n}\in\mathbb{Z}_{\geq 0}^M : \sum_{\omega=1}^{M}n_\omega \leq N\right\},
-$$
-called the <strong>Fock lattice</strong> indexes all possible population configurations of the system for $M$ species with total population at most $N$.</p>
-<p>The Fock lattice is isomorphic to the set of complexes $\mathcal{Q}^{(p)}$ when $p=N$: for each complex $q_i \in \mathcal{Q}$ we can find a configuration $\mathbf{q}_i = (Q_{1,i}, \ldots, Q_{M,i}) \in \mathcal{F}_{\leq N} \Leftrightarrow \mathcal{Q} \simeq \mathcal{F}_{\leq N}$.</p>
-<p>The state of the system is described by a normalised probability distribution over the lattice, i.e.,
-$$
-    \left\{ \Psi_t(\mathbf{n})\right\}_{\mathbf{n} \in \mathcal{F}_{\leq N}}, \qquad  \sum_{\mathbf{n} \in \mathcal{F}_{\leq N}} \Psi_t(\mathbf{n}) = 1.
+<h1 id="reaction-operator-and-the-chemical-master-equation">Reaction operator and the chemical master equation<a class="anchor-link" href="#reaction-operator-and-the-chemical-master-equation">¶</a></h1><h2 id="fock-lattice">Fock lattice<a class="anchor-link" href="#fock-lattice">¶</a></h2><p>The <strong>Fock-lattice cellular automaton</strong> interpretation of chemical reaction networks approaches CRNs as discrete, stochastic systems. Let $N$ be the total number of particles in the reservoir at some time $t$. The occupation-number lattice</p>
+<p>$$
+    \mathcal{F}_{\leq N} = \left\{\mathbf{n}\in\mathbb{Z}_{\geq 0}^M : \sum_{\omega=1}^{M}n_\omega \leq N \right\},
 $$</p>
-<h2 id="ladder-operators">Ladder operators<a class="anchor-link" href="#ladder-operators">¶</a></h2><p>Consider the measure function
-$$
-    \Psi_{t}^{(k)}(\mathbf{n}) = \frac{1}{N+1} \frac{k!}{\prod_{\omega=1}^{M} n_{\omega}!} \prod_{\omega=1}^{M} \left[p_{\omega}(t) \right]^{n_\omega}, \qquad  \sum_{\mathbf{n} \in \mathcal{F}_{\leq N}} \Psi_t(\mathbf{n}) = 1.
-$$
-Here $p_\omega(t)$ is the probability that a single particle is in state $\omega$, and $k=\sum_\omega n_\omega$.</p>
-<p>We define ladder operators
-$$
-    \hat{p}_{\omega} := (k+1) p_{\omega}(t), 
-    \qquad 
-    \hat{x}_{\omega} := \frac{1}{k} \frac{\partial}{\partial p_{\omega}(t)},
-$$
-such that
-$$
-    \hat{p}_{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = (n_{\omega}+1)\,\Psi_{t}^{(k+1)}(\mathbf{n}+\mathbf{e}_\omega),
+<p>called the <strong>Fock lattice</strong>, indexes all possible population configurations of the system for $M$ species with total population at most $N$.</p>
+<p>The Fock lattice is isomorphic to the set of complexes $\mathcal{Q}^{(p)}$ when $p=N$: for each complex $q_i\in\mathcal{Q}$ we can find a configuration</p>
+<p>$$
+    \mathbf{q}_i = (Q_{1,i},\ldots,Q_{M,i}) \in \mathcal{F}_{\leq N},
+$$</p>
+<p>so that $\mathcal{Q}\simeq\mathcal{F}_{\leq N}$.</p>
+<p>The state of the system is described by a normalised probability distribution over the lattice:</p>
+<p>$$
+    \left\{\Psi_t(\mathbf{n})\right\}_{\mathbf{n}\in\mathcal{F}_{\leq N}},
     \qquad
+    \sum_{\mathbf{n}\in\mathcal{F}_{\leq N}} \Psi_t(\mathbf{n}) = 1.
+$$</p>
+<h2 id="ladder-operators">Ladder operators<a class="anchor-link" href="#ladder-operators">¶</a></h2><p>Consider the measure function</p>
+<p>$$
+    \Psi_{t}^{(k)}(\mathbf{n}) = \frac{1}{N+1} \frac{k!}{\prod_{\omega=1}^{M} n_{\omega}!} \prod_{\omega=1}^{M} \left[p_{\omega}(t)\right]^{n_\omega},
+$$</p>
+<p>where $p_\omega(t)$ is the probability that a single particle is in state $\omega$, and</p>
+<p>$$
+    k=\sum_{\omega=1}^{M}n_\omega.
+$$</p>
+<p>We define ladder operators</p>
+<p>$$
+    \hat{p}_{\omega} := (k+1)p_{\omega}(t),
+    \qquad
+    \hat{x}_{\omega} := \frac{1}{k}\frac{\partial}{\partial p_{\omega}(t)},
+$$</p>
+<p>such that</p>
+<p>$$
+    \hat{p}_{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = (n_{\omega}+1)\, \Psi_{t}^{(k+1)}(\mathbf{n}+\mathbf{e}_\omega),
+$$</p>
+<p>and</p>
+<p>$$
     \hat{x}_{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = \Psi_{t}^{(k-1)}(\mathbf{n}-\mathbf{e}_\omega),
-$$
-with $\mathbf{e}_\omega \in \mathbb{Z}_{\geq 0}^M$ the one-hot vector with a single 1 in position $\omega$ and zeros elsewhere. The operator $\hat{p}_{\omega}$ raises the occupation number $n_\omega$ by one, and the operator $\hat{x}_{\omega}$ lowers it by one.</p>
-<p>A number operator satisfying $\hat{n}_{\omega} \Psi_{t}^{(k)}(\mathbf{n}) = n_{\omega} \Psi_{t}^{(k)}(\mathbf{n})$ can be constructed as $\hat{n}_{\omega} = \hat{p}_{\omega} \hat{x}_{\omega}$. It can be verified that these operators satisfy the canonical commutation relations
-$$
-    [\hat{x}_\alpha, \hat{p}_\beta] = \delta_{\alpha,\beta}, \qquad
-    [\hat{x}_\alpha, \hat{x}_\beta] = [\hat{p}_\alpha, \hat{p}_\beta] = 0,
-$$
-where $[\hat{a}, \hat{b}] = \hat{a}\hat{b} - \hat{b}\hat{a}$.</p>
+$$</p>
+<p>with $\mathbf{e}_\omega\in\mathbb{Z}_{\geq 0}^{M}$ the one-hot vector with a single $1$ in position $\omega$ and zeros elsewhere.</p>
+<p>The operator $\hat{p}_{\omega}$ raises $n_\omega$ by one, and $\hat{x}_{\omega}$ lowers it by one.</p>
+<p>A number operator satisfying</p>
+<p>$$
+    \hat{n}_{\omega}\Psi_{t}^{(k)}(\mathbf{n}) = n_{\omega}\Psi_{t}^{(k)}(\mathbf{n})
+$$</p>
+<p>can be constructed as</p>
+<p>$$
+    \hat{n}_{\omega} = \hat{p}_{\omega}\hat{x}_{\omega}.
+$$</p>
+<p>These operators satisfy the canonical commutation relations</p>
+<p>$$
+    [\hat{x}_\alpha,\hat{p}_\beta] = \delta_{\alpha\beta},
+    \qquad
+    [\hat{x}_\alpha,\hat{x}_\beta] = [\hat{p}_\alpha,\hat{p}_\beta] = 0,
+$$</p>
+<p>where</p>
+<p>$$
+    [\hat{a},\hat{b}] = \hat{a}\hat{b}-\hat{b}\hat{a}.
+$$</p>
 <h2 id="reaction-operator">Reaction operator<a class="anchor-link" href="#reaction-operator">¶</a></h2><p>For a single reaction</p>
 <p>$$
     q_i \xrightarrow{z_{ij}} q_j,
 $$</p>
 <p>define complex-level ladder operators</p>
 <p>$$
-    \hat{P}_i := \prod_{\omega=1}^{M} \left[\hat{p}_\omega\right]^{Q_{\omega,i}}, 
-    \qquad 
+    \hat{P}_i := \prod_{\omega=1}^{M} \left[\hat{p}_\omega\right]^{Q_{\omega,i}},
+    \qquad
     \hat{X}_i := \prod_{\omega=1}^{M} \left[\hat{x}_\omega\right]^{Q_{\omega,i}}.
 $$</p>
 <p>The coefficient reaction operator corresponding to this reaction is</p>
 <p>$$
-    \hat{G}_{i\to j} = \frac{z_{ij}}{\prod_{\omega=1}^{M} Q_{\omega,i}!} \hat{P}_i \left(\hat{X}_j - \hat{X}_i \right).
+    \hat{G}_{i\to j} = \frac{z_{ij}}{\prod_{\omega=1}^{M}Q_{\omega,i}!} \, \hat{P}_i \left(\hat{X}_j-\hat{X}_i \right).
 $$</p>
-<p>Acting on $\Psi_t$, this operator reproduces the gain and loss terms of the
-chemical master equation.</p>
+<p>Acting on $\Psi_t$, this operator reproduces the gain and loss terms of the chemical master equation.</p>
 <p>For a network with several reactions,</p>
 <p>$$
-    \hat{G} = \sum_{(i,j)\in\mathcal R} \hat{G}_{i\to j}.
+    \hat{G} = \sum_{(i,j)\in\mathcal{R}} \hat{G}_{i\to j}.
 $$</p>
 <p>In <code>crnsim</code>, the symbolic reaction operator can be obtained with <code>reactions_to_operator()</code>.</p>
 </div>
@@ -1485,7 +1508,7 @@ $$</p>
 <span class="c1"># Birth-death / reversible conversion</span>
 <span class="n">birth_death</span> <span class="o">=</span> <span class="n">CRN</span><span class="p">(</span><span class="n">species</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
                   <span class="n">reactions</span><span class="o">=</span><span class="p">[(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">),</span>
-                             <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">)])</span>
+                             <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">),],)</span>
 
 <span class="n">G</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">reactions_to_operator</span><span class="p">()</span>
 
@@ -1498,7 +1521,7 @@ from IPython.display import display
 # Birth-death / reversible conversion
 birth_death = CRN(species=["A", "B"],
                   reactions=[("A", "B", 0.35),
-                             ("B", "A", 0.70)])
+                             ("B", "A", 0.70),],)
 
 G, _ = birth_death.reactions_to_operator()
 
@@ -1535,39 +1558,43 @@ $\displaystyle z_{0} p_{A} \left(- x_{A} + x_{B}\right) + z_{1} p_{B} \left(x_{A
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="from-operators-to-a-finite-generator-matrix">From operators to a finite generator matrix<a class="anchor-link" href="#from-operators-to-a-finite-generator-matrix">¶</a></h2><p>The Fock lattice $\mathcal{F}_{\leq N}$ is finite, so the reaction operator can be represented as an ordinary matrix.</p>
-<p>For a given truncation $N$, the state vector is $\boldsymbol{\Psi}(t) \in \mathbb{R}^{|\mathcal{F}_{\leq N}|}$.</p>
-<p>The chemical master equation becomes</p>
+<h2 id="from-operators-to-a-finite-generator-matrix">From operators to a finite generator matrix<a class="anchor-link" href="#from-operators-to-a-finite-generator-matrix">¶</a></h2><p>The Fock lattice $\mathcal{F}_{\leq N}$ is finite, so the reaction operator $\hat{G}$ can be represented by a square matrix</p>
 <p>$$
-    \frac{\mathrm{d}}{\mathrm{d}t}\boldsymbol{\Psi}(t) = \mathbf{G}\,\boldsymbol{\Psi}(t),
+    \mathbf{G} \in \mathbb{R}^{|\mathcal{F}_{\leq N}|\times|\mathcal{F}_{\leq N}|}.
 $$</p>
-<p>where $\mathbf{G}\in \mathbb{R}^{|\mathcal{F}_{\leq N}| \times |\mathcal{F}_{\leq N}|}$ is the finite generator matrix obtained from the reaction operator $\hat{G}$. The matrix $\mathbf{G}$ has one row and one column per Fock state. For two distinct Fock states $\mathbf{n}$ and $\mathbf{m}$, let</p>
+<p>Let $\boldsymbol{\Psi}(t)\in\mathbb{R}^{|\mathcal{F}_{\leq N}|}$ be the flattened state vector, with one entry per Fock state. The ordering is fixed by <code>states</code>, as returned by <code>build_G</code>.</p>
+<p>For a reaction</p>
 <p>$$
-    r_{\mathbf{n}\to\mathbf{m}} dt
-    =
-    \begin{cases}
-    z_{ij}\,h_i(\mathbf{n}), &amp; \text{if } \mathbf{m} = \mathbf{n} + \Delta\mathbf{q}_{ij} dt, \\[4pt]
-    0, &amp; \text{otherwise},
-    \end{cases}
-$$
-be the probability of the CRN going from state $\mathbf{n}$ to state $\mathbf{m}$ in a single reaction, which occurs in a time-interval interval $dt$.</p>
-<p>Then the generator matrix is</p>
+q_i \xrightarrow{z_{ij}} q_j,
+$$</p>
+<p>the <strong>propensity</strong> from state $\mathbf{n}$ to state $\mathbf{m}$ is</p>
 <p>$$
-    G_{\mathbf{m},\mathbf{n}}
-    =
+    r_{\mathbf{n}\to\mathbf{m}} =
     \begin{cases}
-    r_{\mathbf{n}\to\mathbf{m}}, &amp; \mathbf{m}\neq \mathbf{n}, \\[6pt]
-    -\sum_{\mathbf{m}'\neq \mathbf{n}} r_{\mathbf{n}\to\mathbf{m}'}, &amp; \mathbf{m}=\mathbf{n}.
+        z_{ij}\,h_i(\mathbf{n}), &amp; \text{if } \mathbf{m}=\mathbf{n}+\Delta\mathbf{q}_{ij}, \\[4pt]
+        0, &amp; \text{otherwise},
     \end{cases}
 $$</p>
-<p>This is the usual Markov generator convention: each column sums to zero,</p>
+<p>where</p>
 <p>$$
-    \mathbf{1}^{\mathrm T}\mathbf{G}
-    =
-    \mathbf{0}.
+    h_i(\mathbf{n}) = \prod_{\omega=1}^{M} \binom{n_\omega}{Q_{\omega,i}},
+    \qquad
+    \Delta\mathbf{q}_{ij} = \mathbf{q}_j-\mathbf{q}_i.
 $$</p>
-<p>Because off-diagonal entries are nonzero only between states connected by a single reaction, $\mathbf{G}$ is also the weighted adjacency matrix, or Kirchhoff matrix, of the reaction graph on the Fock lattice.</p>
-<p>In <code>crnsim</code>, <code>build_G</code> produces exactly this generator matrix:</p>
+<p>For a full network, the generator matrix is then</p>
+<p>$$
+    G_{\mathbf{m},\mathbf{n}} =
+    \begin{cases}
+        r_{\mathbf{n}\to\mathbf{m}}, &amp; \mathbf{m}\neq \mathbf{n}, \\[6pt]
+        -\sum_{\mathbf{m}'\neq \mathbf{n}} r_{\mathbf{n}\to\mathbf{m}'}, &amp; \mathbf{m}=\mathbf{n}.
+    \end{cases}
+$$</p>
+<p>Off-diagonal entries are nonnegative, diagonal entries are negative, and each column sums to zero:</p>
+<p>$$
+    \mathbf{1}^{\mathrm{T}}\mathbf{G} = \mathbf{0}.
+$$</p>
+<p>Thus $\mathbf{G}$ is a Kirchhoff matrix on the Fock lattice.</p>
+<p>In <code>crnsim</code>, <code>build_G</code> produces exactly this matrix.</p>
 </div>
 </div>
 </div>
@@ -1597,7 +1624,7 @@ $$</p>
 <span class="n">G_mat</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">state_index</span> <span class="o">=</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">build_G</span><span class="p">(</span><span class="n">N_total</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Number of Fock states:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">states</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"First states in lexicographic/total-order:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First states in total-order:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">states</span><span class="p">[:</span><span class="mi">10</span><span class="p">])</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Generator shape:"</span><span class="p">,</span> <span class="n">G_mat</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -1606,7 +1633,7 @@ $$</p>
 <span class="c1"># Kolmogorov / probability conservation:</span>
 <span class="c1"># columns of a Markov generator sum to zero</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Column sums (max abs deviation from 0):"</span><span class="p">,</span>
-      <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G_mat</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">())))</span>
+      <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G_mat</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">())),)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-2">import numpy as np
 
@@ -1615,7 +1642,7 @@ N_total = 5
 G_mat, states, state_index = birth_death.build_G(N_total)
 
 print("Number of Fock states:", len(states))
-print("First states in lexicographic/total-order:")
+print("First states in total-order:")
 print(states[:10])
 
 print("\nGenerator shape:", G_mat.shape)
@@ -1624,7 +1651,7 @@ print("Nonzeros:", G_mat.nnz)
 # Kolmogorov / probability conservation:
 # columns of a Markov generator sum to zero
 print("Column sums (max abs deviation from 0):",
-      np.max(np.abs(np.asarray(G_mat.sum(axis=0)).ravel())))</div>
+      np.max(np.abs(np.asarray(G_mat.sum(axis=0)).ravel())),)</div>
 </div>
 </div>
 </div>
@@ -1637,7 +1664,7 @@ print("Column sums (max abs deviation from 0):",
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Number of Fock states: 21
-First states in lexicographic/total-order:
+First states in total-order:
 [(0, 0), (0, 1), (1, 0), (0, 2), (1, 1), (2, 0), (0, 3), (1, 2), (2, 1), (3, 0)]
 
 Generator shape: (21, 21)
@@ -1658,7 +1685,7 @@ Column sums (max abs deviation from 0): 2.220446049250313e-16
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="chemical-master-equation">Chemical master equation<a class="anchor-link" href="#chemical-master-equation">¶</a></h2><p>On the Fock lattice, the chemical master equation is the finite linear system</p>
 <p>$$
-    \frac{\mathrm{d}}{\mathrm{d}t}\Psi_t(\mathbf{n}) = \sum_{\mathbf{m}}  G_{\mathbf{n},\mathbf{m}} \Psi_t(\mathbf{m}),
+    \frac{\mathrm{d}}{\mathrm{d}t} \Psi_t(\mathbf{n}) = \sum_{\mathbf{m}} G_{\mathbf{n},\mathbf{m}} \Psi_t(\mathbf{m}),
 $$</p>
 <p>which is equivalent to</p>
 <p>$$
@@ -1666,12 +1693,12 @@ $$</p>
 $$</p>
 <p>Writing the sum explicitly gives the standard gain–loss form</p>
 <p>$$
-    \frac{\mathrm{d}}{\mathrm{d}t}\Psi_t(\mathbf{n}) =
-    \sum_{\mathbf{m}\neq\mathbf{n}} r_{\mathbf{m}\to\mathbf{n}}
-    \Psi_t(\mathbf{m}) - \left( \sum_{\mathbf{m}\neq\mathbf{n}} r_{\mathbf{n}\to\mathbf{m}} \right) \Psi_t(\mathbf{n}).
+    \frac{\mathrm{d}}{\mathrm{d}t}\Psi_t(\mathbf{n}) = \sum_{\mathbf{m}\neq\mathbf{n}} r_{\mathbf{m}\to\mathbf{n}} \Psi_t(\mathbf{m}) 
+    -
+    \left( \sum_{\mathbf{m}\neq\mathbf{n}} r_{\mathbf{n}\to\mathbf{m}} \right) \Psi_t(\mathbf{n}).
 $$</p>
 <p>The first term collects probability flowing into state $\mathbf{n}$; the second collects probability flowing out.</p>
-<p>In <code>crnsim</code>, the CME can be displayed symbolically with the method <code>cme_sym()</code>:</p>
+<p>In <code>crnsim</code>, the CME can be displayed symbolically with <code>cme_sym()</code>.</p>
 </div>
 </div>
 </div>
@@ -1723,37 +1750,32 @@ $\displaystyle dΨ/dt = - n_{A} z_{0} Ψ{\left(n_{A},n_{B} \right)} - n_{B} z_{1
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="adjoint-chemical-master-equation">Adjoint chemical master equation<a class="anchor-link" href="#adjoint-chemical-master-equation">¶</a></h2><p>To define the adjoint reaction operator, we first recall the flat inner product on coefficient functions over the Fock lattice:</p>
 <p>$$
-\langle \Phi,\Psi\rangle = \sum_{\mathbf{n}\in\mathcal{F}_{\leq N}} \Phi(\mathbf{n})\,\Psi(\mathbf{n}).
+    \langle \Phi,\Psi\rangle = \sum_{\mathbf{n}\in\mathcal{F}_{\leq N}} \Phi(\mathbf{n})\,\Psi(\mathbf{n}).
 $$</p>
 <p>With respect to this inner product, the adjoints of the coefficient ladder operators $\hat{p}_\omega$ and $\hat{x}_\omega$ act as</p>
 <p>$$
-\hat{p}_\omega^\dagger \Phi(\mathbf{n}) = n_\omega\,\Phi(\mathbf{n}-\mathbf{e}_\omega),
-\qquad
-\hat{x}_\omega^\dagger \Phi(\mathbf{n}) = \Phi(\mathbf{n}+\mathbf{e}_\omega).
+    \hat{p}_\omega^\dagger \Phi(\mathbf{n}) = n_\omega\,\Phi(\mathbf{n}-\mathbf{e}_\omega),
+    \qquad
+    \hat{x}_\omega^\dagger \Phi(\mathbf{n}) = \Phi(\mathbf{n}+\mathbf{e}_\omega).
 $$</p>
-<p>Thus $\hat{p}_\omega^\dagger$ removes one particle of species $\omega$, while $\hat{x}_\omega^\dagger$ adds one. They are not equal to $\hat{x}_\omega$ and $\hat{p}_\omega$ because the Fock basis is not orthonormal; the inner product carries the occupation-number multiplicity.</p>
+<p>These rules are contravariant to those of the non-adjoint operators: $\hat{p}_\omega^\dagger$ removes one particle of species $\omega$, while $\hat{x}_\omega^\dagger$ adds one. They are not equal to $\hat{x}_\omega$ and $\hat{p}_\omega$, because the Fock basis is not orthonormal; the inner product carries the occupation-number multiplicity.</p>
 <p>For a complex $q_i$, write</p>
 <p>$$
-\hat{P}_i^\dagger = \prod_{\omega=1}^{M} \left[\hat{p}_\omega^\dagger\right]^{Q_{\omega,i}},
-\qquad
-\hat{X}_i^\dagger = \prod_{\omega=1}^{M} \left[\hat{x}_\omega^\dagger\right]^{Q_{\omega,i}}.
+    \hat{P}_i^\dagger = \prod_{\omega=1}^{M} \left[\hat{p}_\omega^\dagger\right]^{Q_{\omega,i}},
+    \qquad
+    \hat{X}_i^\dagger = \prod_{\omega=1}^{M} \left[\hat{x}_\omega^\dagger\right]^{Q_{\omega,i}}.
 $$</p>
 <p>The adjoint of the reaction operator is then</p>
 <p>$$
-\hat{G}_{i\to j}^\dagger = \frac{z_{ij}}{\prod_{\omega=1}^{M} Q_{\omega,i}!} \left(\hat{X}_j^\dagger - \hat{X}_i^\dagger \right) \hat{P}_i^\dagger.
+    \hat{G}_{i\to j}^\dagger = \frac{z_{ij}}{\prod_{\omega=1}^{M}Q_{\omega,i}!} \left( \hat{X}_j^\dagger-\hat{X}_i^\dagger \right) \hat{P}_i^\dagger.
 $$</p>
-<p>Note that the adjoint reaction operator is easier to interpret than the reaction operator:</p>
-<ul>
-<li>The term $\hat{X}_j^\dagger \hat{P}_i^\dagger$ describes the process of first annihilating complex $\mathbf{q}_i$ and then creating complex $\mathbf{q}_j$.</li>
-<li>The term $\hat{X}_i^\dagger \hat{P}_i^\dagger$ describes the process of first annihilating complex $\mathbf{q}_i$ and then creating the same complex $\mathbf{q}_i$.</li>
-</ul>
 <p>The CME is the forward equation for the probability distribution:</p>
 <p>$$
-\frac{\mathrm{d}}{\mathrm{d}t}\Psi_t = \hat{G} \Psi_t.
+    \frac{\mathrm{d}}{\mathrm{d}t}\Psi_t = \hat{G}\Psi_t.
 $$</p>
 <p>Its adjoint equation is</p>
 <p>$$
-\frac{\mathrm{d}}{\mathrm{d}t}\Phi_t = \hat{G}^\dagger \Phi_t,
+    \frac{\mathrm{d}}{\mathrm{d}t}\Phi_t = \hat{G}^\dagger \Phi_t,
 $$</p>
 <p>where $\hat{G}^\dagger$ is the adjoint of the reaction operator with respect to the flat inner product on the Fock lattice.</p>
 <p>In many stochastic-process texts, this adjoint equation is called the <strong>backward Kolmogorov equation</strong>, while the CME is the <strong>forward Kolmogorov equation</strong>. The terminology can differ between communities, but the important point is that the two equations describe dual objects:</p>
@@ -1785,9 +1807,13 @@ $$</p>
 </clipboard-copy>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">G_dagger</span> <span class="o">=</span> <span class="n">birth_death</span><span class="o">.</span><span class="n">reactions_to_operator</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Adjoint reaction operator G†:"</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">G_dagger</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-4">_, G_dagger = birth_death.reactions_to_operator()
+
+print("Adjoint reaction operator G†:")
 display(G_dagger)</div>
 </div>
 </div>
@@ -1797,6 +1823,13 @@ display(G_dagger)</div>
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Adjoint reaction operator G†:
+</pre>
+</div>
+</div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedLatex jp-OutputArea-output" data-mime-type="text/latex" tabindex="0">
