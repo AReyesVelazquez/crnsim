@@ -4,7 +4,7 @@
 from .crn import CRN
 from .simulation import sim_crn, run_mf, run_flca, run_ssa, run_moments
 from .storage import save_data, load_data
-from .plotting import plot_crn, plot_crn_SSAstats
+from .plotting import plot_crn, plot_crn_SSAstats, plot_crn_overlay
 
 __all__ = ["CRN", "sim_crn", "run_mf", "run_flca", "run_ssa", "run_moments",
-           "save_data", "load_data", "plot_crn", "plot_crn_SSAstats"]
+           "save_data", "load_data", "plot_crn", "plot_crn_SSAstats", "plot_crn_overlay"]

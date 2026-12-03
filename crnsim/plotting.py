@@ -501,3 +501,209 @@ def plot_crn_SSAstats(data, species_idx=[0, 1], title_str="ssa_stats",
 
     plt.show()
     plt.close(fig)
+
+def plot_crn_overlay(data, species_idx=[0, 1], title_str="overlay_plot",
+                     stat_lines=True, show_paths=True, n_paths=None,
+                     ca_vmin=1e-7, ca_cmap="gray", ca_alpha=1.0,
+                     flux=None, flux_cmap="hot", flux_alpha=0.5,
+                     chunk_size=2000):
+    """
+    Generate a single-panel overlay plot for each species.
+
+    All available results (FLCA heatmap, flux heatmap, SSA trajectories,
+    statistic lines, mean-field, moment closure) are overlaid on the
+    same axes. This is useful for a compact view of the full data
+    dictionary without the separate ensemble columns produced by
+    `plot_crn`.
+
+    Parameters
+    ----------
+    data : dict
+        The data dict returned by `sim_crn`.
+    species_idx : list of int
+        The species indices to plot (one panel per species).
+    title_str : str
+        The title of the figure, also used as the output filename.
+    stat_lines : bool
+        If True, overlay FLCA/SSA mean and median lines.
+    show_paths : bool
+        If True, draw individual SSA trajectories.
+    n_paths : int or None
+        Maximum number of SSA trajectories to draw. If None, all
+        trajectories stored in `data["ssa_res"]` are drawn.
+    ca_vmin : float
+        Lower clip value for the CA spectrum (log scale).
+    ca_cmap : str or matplotlib.colors.Colormap
+        Colourmap for the CA spectrum heatmap. Default is "gray".
+    ca_alpha : float
+        Opacity of the CA overlay. Default 1.0.
+    flux : str or None
+        If "in" or "out", overlay the corresponding flux attractor
+        from `data["flux_res"]`.
+    flux_cmap : str or matplotlib.colors.Colormap
+        Colourmap for the flux attractor. Default is "hot".
+    flux_alpha : float
+        Opacity of the flux overlay. Default 0.5.
+    chunk_size : int
+        Number of frames to render at once for the CA spectrum.
+    """
+    crn = data["crn"]
+    N_total = data["N_total"]
+    dt = data["dt"]
+    t_grid = data["t_grid"]
+    n_steps = len(t_grid) - 1
+
+    mf_res = data.get("mf_res")
+    mom_res = data.get("mom_res")
+    ca_res = data.get("ca_res")
+    ssa_res = data.get("ssa_res")
+    flux_res = data.get("flux_res")
+
+    # Validate flux request
+    if flux is not None and flux_res is None:
+        raise ValueError(
+            f"flux={flux!r} was requested, but data['flux_res'] is missing. "
+            "Run sim_crn with methods including 'Flux'."
+        )
+    if flux is not None and flux not in ("in", "out"):
+        raise ValueError(f"flux must be 'in', 'out', or None, got {flux!r}.")
+
+    n_species = len(species_idx)
+
+    # Determine colourbar slots
+    n_cbar = 0
+    if ca_res is not None:
+        n_cbar += 1
+    if flux_res is not None and flux is not None:
+        n_cbar += 1
+    n_cbar = max(n_cbar, 1)  # at least one col for alignment
+
+    print("Plotting overlay...")
+    fig = plt.figure(figsize=(8, 5 * n_species))
+    gs = GridSpec(n_species, 1 + n_cbar, figure=fig,
+                  width_ratios=[1] + [0.05] * n_cbar,
+                  wspace=0.5, hspace=0.3)
+
+    axes = np.array([[fig.add_subplot(gs[r, 0])] for r in range(n_species)])
+    if n_species == 1:
+        axes = axes.reshape(1, 1)
+
+    cbar_axes = [fig.add_subplot(gs[:, 1 + i]) for i in range(n_cbar)]
+
+    steps_axis = np.arange(n_steps + 1)
+
+    # Number of SSA paths to draw
+    n_total_paths = data["n_ssa"] if ssa_res is not None else 0
+    if n_paths is None:
+        n_draw = n_total_paths
+    else:
+        n_draw = min(n_paths, n_total_paths)
+
+    for row, sp_idx in enumerate(species_idx):
+        sp_name = crn.species[sp_idx]
+        ax = axes[row, 0]
+
+        # Flux attractor first
+        if flux_res is not None and flux is not None:
+            key = "F_in" if flux == "in" else "F_out"
+            flux_slice = flux_res[key][sp_idx, :, :]
+            fvmax = max(flux_slice.max(), 1e-12)
+            ax.imshow(flux_slice, cmap=flux_cmap,
+                      norm=mcolors.Normalize(0, fvmax),
+                      origin="lower", aspect="auto", alpha=flux_alpha,
+                      extent=[0, n_steps, 0, N_total],
+                      rasterized=True)
+
+        # CA spectrum
+        if ca_res is not None:
+            ca_slice = np.clip(ca_res["ca_1d"][sp_idx, :, :], ca_vmin, None)
+            vmax = ca_slice.max()
+            for start in range(0, n_steps + 1, chunk_size):
+                end = min(start + chunk_size, n_steps + 1)
+                ax.imshow(ca_slice[:, start:end], cmap=ca_cmap,
+                          norm=LogNorm(vmin=ca_vmin, vmax=vmax),
+                          origin="lower", aspect="auto", alpha=ca_alpha,
+                          extent=[start, end, 0, N_total],
+                          rasterized=True)
+
+        # SSA paths
+        if ssa_res is not None and show_paths and n_draw > 0:
+            if n_draw <= 1:
+                alpha, lw = 1.0, 1.5
+            elif n_draw <= 100:
+                alpha, lw = 0.80, 0.5
+            else:
+                alpha, lw = 0.4, 0.2
+            for k in range(n_draw):
+                traj_t = ssa_res["times"][k]
+                traj_s = ssa_res["states"][k]
+                ax.step(traj_t / dt, traj_s[:, sp_idx], where="post",
+                        color=COL_SSA, lw=lw, alpha=alpha)
+
+        # Statistic lines
+        if stat_lines:
+            if ca_res is not None:
+                ax.plot(steps_axis, ca_res["mean"][:, sp_idx],
+                        color=COL_FLCA_MEAN, lw=1.2, label="FLCA mean")
+                ax.plot(steps_axis, ca_res["median"][:, sp_idx],
+                        color=COL_FLCA_MEDIAN, lw=1.2, label="FLCA median")
+            if ssa_res is not None:
+                ax.plot(steps_axis, ssa_res["mean"][:, sp_idx],
+                        color=COL_SSA_MEAN, lw=1.0, ls="--",
+                        label="SSA ensemble mean")
+                ax.plot(steps_axis, ssa_res["median"][:, sp_idx],
+                        color=COL_SSA_MEDIAN, lw=1.0, ls="--",
+                        label="SSA ensemble median")
+
+        # Mean-field and moment closure
+        if mf_res is not None:
+            ax.plot(t_grid / dt, mf_res["traj"][sp_idx],
+                    color=COL_MF, lw=1.0, ls=":",
+                    label="Mean-field")
+        if mom_res is not None:
+            ax.plot(t_grid / dt, mom_res["traj"][sp_idx],
+                    color=COL_MOMENTS, lw=1.0, ls="-.",
+                    label="Moment closure")
+
+        ax.set_xlim(0, n_steps)
+        ax.set_ylim(0, N_total)
+        ax.set_xlabel("step (t / dt)")
+        ax.set_ylabel(f"$n_{{{sp_name}}}$")
+        ax.set_title(f"{sp_name}")
+
+        formatter = ScalarFormatter(useMathText=True)
+        formatter.set_scientific(True)
+        formatter.set_powerlimits((-2, 3))
+        ax.xaxis.set_major_formatter(formatter)
+        ax.xaxis.get_offset_text().set_fontsize(9)
+
+    # Colourbars
+    slot = 0
+    if ca_res is not None:
+        _add_ca_colorbar(fig, cbar_axes[slot], ca_cmap)
+        slot += 1
+    if flux_res is not None and flux is not None:
+        _add_flux_colorbar(fig, cbar_axes[slot], flux_cmap, flux)
+        slot += 1
+
+    # Legend
+    legend_elements = _build_legend(mf_res, ca_res, ssa_res, mom_res, stat_lines, show_paths,)
+    if legend_elements:
+        fig.subplots_adjust(bottom=0.25)
+        fig.legend(handles=legend_elements, loc="lower center",
+                   ncol=len(legend_elements),
+                   bbox_to_anchor=(0.5, -0.02),
+                   fontsize=9, facecolor="#222", labelcolor="white",
+                   framealpha=0.9)
+
+    fig.subplots_adjust(bottom=0.15, top=0.9)
+
+    # Save and show
+    try:
+        fig.savefig(f"{title_str}.pdf", dpi=200)
+    except Exception as e:
+        print(f"PDF save failed ({e}); saving PNG instead.")
+        fig.savefig(f"{title_str}.png", dpi=200)
+
+    plt.show()
+    plt.close(fig)
