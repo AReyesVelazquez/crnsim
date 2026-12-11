@@ -1,4 +1,4 @@
-)"""
+"""
     CRN class for CRNSim.
 """
 
