@@ -455,11 +455,13 @@ def sim_crn(crn, n0, t_max, n_ssa=200, rng_seed=42, N_max=None,
     methods : list of str
         Which methods to run, from ["FLCA", "Flux", "SSA", "MF", "Moments"].
     dt_override : float or None
-        Force a specific dt for the FLCA update.
+        Force a specific dt for the FLCA update. If none of FLCA, Flux,
+        or SSA is requested, this can still be used to control the
+        sampling grid spacing.
     moment : int
         Order of the moment expansion for the "Moments" method.
     progress : bool
-        If True, show progress bars for FLCA, Flux, and SSA. Default is True.
+        If True, show progress bars for FLCA, Flux, and SSA.
 
     Returns
     -------
@@ -499,18 +501,41 @@ def sim_crn(crn, n0, t_max, n_ssa=200, rng_seed=42, N_max=None,
               f"SSA, MF, and Moments use {n0_single}; "
               f"FLCA and Flux use all {len(n0_list)} (uniform mixture).")
 
-    # Build the forward generator and locate every initial state
-    G, states, index = crn.build_G(N_total)
-    G_t = G.T.tocsr()
-    n0_idx_single = index[tuple(n0_single)]
-    n0_idxs = [index[tuple(cfg)] for cfg in n0_list]
+    # Decide whether we need the Fock-lattice generator
+    needs_lattice = any(m in methods for m in ["FLCA", "Flux", "SSA"])
 
-    # Automatic FLCA time step
-    max_rate = -np.min(G.diagonal())
-    dt = dt_override if dt_override else 0.99 / max_rate
-    n_steps = int(t_max / dt)
+    if needs_lattice:
+        # Build the forward generator and locate every initial state
+        G, states, index = crn.build_G(N_total)
+        G_t = G.T.tocsr()
+        n0_idx_single = index[tuple(n0_single)]
+        n0_idxs = [index[tuple(cfg)] for cfg in n0_list]
+
+        # Automatic FLCA time step
+        max_rate = -np.min(G.diagonal())
+        dt = dt_override if dt_override else 0.99 / max_rate
+        n_steps = int(t_max / dt)
+    else:
+        # No lattice-dependent methods requested.
+        # Use a simple uniform sampling grid.
+        G = G_t = states = index = None
+        n0_idx_single = n0_idxs = None
+
+        if dt_override is not None:
+            dt = dt_override
+            n_steps = int(t_max / dt)
+        else:
+            # A reasonable default sampling resolution.
+            n_steps = 1000
+            dt = t_max / n_steps
+
     t_grid = np.linspace(0, t_max, n_steps + 1)
-    print(f"Using dt = {dt:.4f} ({n_steps} steps) based on max rate = {max_rate:.2f}")
+
+    if needs_lattice:
+        print(f"Using dt = {dt:.4f} ({n_steps} steps) "
+              f"based on max rate = {max_rate:.2f}")
+    else:
+        print(f"Using dt = {dt:.4f} ({n_steps} steps)")
 
     data = {"crn":     crn,
             "n0":      n0_list if len(n0_list) > 1 else n0_single,
@@ -518,18 +543,26 @@ def sim_crn(crn, n0, t_max, n_ssa=200, rng_seed=42, N_max=None,
             "N_total": N_total,
             "n_ssa":   n_ssa,
             "dt":      dt,
-            "t_grid":  t_grid,}
+            "t_grid":  t_grid}
 
     if "MF" in methods:
         data["mf_res"] = run_mf(crn, n0_single, t_max, t_grid, N_total)
+
     if "FLCA" in methods:
-        data["ca_res"] = run_flca(crn, G, states, n0_idxs, t_max, dt, N_total, progress)
+        data["ca_res"] = run_flca(crn, G, states, n0_idxs,
+                                  t_max, dt, N_total, progress)
+
     if "Flux" in methods:
-        data["flux_res"] = run_flux(crn, G, states, n0_idxs, t_max, dt, N_total, progress)
+        data["flux_res"] = run_flux(crn, G, states, n0_idxs,
+                                    t_max, dt, N_total, progress)
+
     if "SSA" in methods:
-        data["ssa_res"] = run_ssa(crn, G_t, states, index, n0_idx_single,
-                                  t_max, n_ssa, rng_seed, t_grid, progress)
+        data["ssa_res"] = run_ssa(crn, G_t, states, index,
+                                  n0_idx_single, t_max, n_ssa,
+                                  rng_seed, t_grid, progress)
+
     if "Moments" in methods:
-        data["mom_res"] = run_moments(crn, n0_single, t_max, t_grid, moment=moment)
-    
+        data["mom_res"] = run_moments(crn, n0_single, t_max, t_grid,
+                                      moment=moment)
+
     return data

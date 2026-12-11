@@ -5,10 +5,9 @@
     for first order, cumulant for higher orders), and lambdifies the result
     into a NumPy function suitable for solve_ivp.
 """
-
 import numpy as np
 import sympy as sp
-
+from math import factorial
 
 def _moment_label(c, species):
     """
@@ -37,7 +36,6 @@ def _moment_label(c, species):
         parts.append(f"n_{name}" if cw == 1 else f"n_{name}^{cw}")
     # Join with spaces; the trivial moment (all zeros) prints as '1'
     return "⟨" + " ".join(parts) + "⟩" if parts else "1"
-
 
 def _moment_symbol(c, species, power_form=False):
     """
@@ -82,7 +80,6 @@ def _moment_symbol(c, species, power_form=False):
     # Use a dummy name and assign the latex string directly
     return sp.Symbol(latex_str, positive=True)
 
-
 def _enumerate_moments(M, max_order):
     """
     Enumerate all moment tuples c in Z_{>=0}^M with sum(c) <= max_order.
@@ -116,7 +113,6 @@ def _enumerate_moments(M, max_order):
     for d in range(max_order + 1):
         rec(d, [], 0)
     return out
-
 
 def _build_unclosed_moment_odes(crn, moment):
     """
@@ -224,7 +220,6 @@ def _build_unclosed_moment_odes(crn, moment):
 
     return derivs
 
-
 def _normal_order_product(p, q, M):
     """
     Normal-order the product  prod_w a_w^{p_w} b_w^{q_w}  (with a's
@@ -273,96 +268,113 @@ def _normal_order_product(p, q, M):
 
     return terms
 
+def _set_partitions(elements):
+    """Yield all set partitions of a list of labels."""
+    if not elements:
+        yield []
+        return
+
+    first = elements[0]
+    rest = elements[1:]
+
+    for part in _set_partitions(rest):
+        # first as singleton
+        yield [[first]] + part
+
+        # first added to each existing block
+        for i in range(len(part)):
+            new = [block.copy() for block in part]
+            new[i].append(first)
+            yield new
+
 
 def _expand_moment(c, moment, target_index, m_safe, M):
     """
-    Recursively expand a moment tuple c into a sympy expression in the
-    state moment symbols m_safe, using the chosen closure.
+    Expand a moment multi-index c into a sympy expression in the stored
+    power moments using the chosen cumulant closure.
+
+    For total order <= moment, return the state moment directly.
+
+    For total order > moment, use the standard cumulant closure:
+    cumulants of order greater than moment are set to zero.
 
     Parameters
     ----------
     c : tuple of int
-        The moment multi-index to expand.
+        Moment multi-index.
     moment : int
-        Maximum total order of the state moments.
+        Closure order.
     target_index : dict
-        Mapping from moment tuple to its index in m_safe.
+        Mapping from moment tuple to index in m_safe.
     m_safe : list of sympy.Symbol
-        The state moment symbols.
+        State moment symbols.
     M : int
         Number of species.
-
-    Returns
-    -------
-    sympy.Expr
-        The expansion of <n^c> in terms of the state moments. If
-        sum(c) <= moment, this is just m_safe[target_index[c]].
-
-    Notes
-    -----
-    - If moment == 1: mean-field closure, c -> prod_a <n_a>^{c_a}.
-    - If moment >= 2: cumulant closure, 3rd-order cumulants set to
-      zero, i.e. <XYZ> = <XY><Z> + <XZ><Y> + <YZ><X> - 2<X><Y><Z>.
     """
-    # State moments are returned directly
-    if sum(c) <= moment:
+    d = sum(c)
+
+    if d <= moment:
         return m_safe[target_index[c]]
 
-    # Mean-field closure: factorise into single-species first moments
-    if moment == 1:
-        result = sp.Integer(1)
-        for a, cw in enumerate(c):
-            if cw == 0:
-                continue
-            unit = tuple(1 if j == a else 0 for j in range(M))
-            result *= m_safe[target_index[unit]] ** cw
+    # Flatten c into a labelled list of species positions.
+    positions = [a for a, cw in enumerate(c) for _ in range(cw)]
+    labels = list(range(d))
+    species_of_label = positions
+
+    def counts_to_moment(lbls):
+        counts = [0] * M
+        for i in lbls:
+            counts[species_of_label[i]] += 1
+        key = tuple(counts)
+        if sum(key) > moment:
+            raise RuntimeError(
+                "Internal error: cumulant requested from a block larger than closure order."
+            )
+        return m_safe[target_index[key]]
+
+    def block_cumulant(lbls):
+        n = len(lbls)
+
+        if n == 0:
+            return sp.Integer(1)
+
+        raw = counts_to_moment(lbls)
+
+        if n == 1:
+            return raw
+
+        result = sp.Integer(0)
+
+        for part in _set_partitions(lbls):
+            k = len(part)
+
+            if k == 1:
+                term = raw
+            else:
+                term = sp.Integer(1)
+                for block in part:
+                    term *= counts_to_moment(block)
+
+            result += (-1) ** (k - 1) * factorial(k - 1) * term
+
         return result
 
-    # Flatten c into a list of species indices, one per unit of order
-    positions = [a for a, cw in enumerate(c) for _ in range(cw)]
-    if len(positions) < 3:
-        return sp.Integer(0)
+    def moment_expansion(lbls):
+        result = sp.Integer(0)
 
-    # Helpers to build pair and singleton moment tuples
-    def pair_tuple(x, y):
-        key = [0] * M
-        key[x] += 1
-        key[y] += 1
-        return tuple(key)
-    def single_tuple(x):
-        key = [0] * M
-        key[x] += 1
-        return tuple(key)
-    # Recursive expansion of a sub-moment (needed for higher orders)
-    def sub_moment(key):
-        return _expand_moment(key, moment, target_index, m_safe, M)
+        for part in _set_partitions(lbls):
+            if any(len(block) > moment for block in part):
+                continue
 
-    # Cumulant closure, base case: order exactly 3
-    if len(positions) == 3:
-        a, b, cc = positions
-        return (sub_moment(pair_tuple(a,b)) * sub_moment(single_tuple(cc))
-                + sub_moment(pair_tuple(a,cc)) * sub_moment(single_tuple(b))
-                + sub_moment(pair_tuple(b,cc)) * sub_moment(single_tuple(a))
-                - 2 * sub_moment(single_tuple(a)) * sub_moment(single_tuple(b)) * sub_moment(single_tuple(cc)))
+            term = sp.Integer(1)
+            for block in part:
+                term *= block_cumulant(block)
 
-    # Cumulant closure, recursion for order > 3: split off the first
-    # three positions (a, b, cc) and apply the 3rd-order formula to
-    # them, e.g. for a moment of order 6 (positions X1 ... X6):
-    #   <X1 X2 X3 X4 X5 X6>
-    #     = <X1 X2><X3 X4 X5 X6>
-    #     + <X1 X3><X2 X4 X5 X6>
-    #     + <X2 X3><X1 X4 X5 X6>
-    #     - 2<X1><X2><X3 X4 X5 X6>
-    # Each sub-moment on the right (e.g. <X3 X4 X5 X6>) is itself
-    # expanded recursively via sub_moment, reducing its order by one
-    # at each level until it hits the 3rd-order base case above.
-    a = positions[0]
-    b, cc = positions[1], positions[2]
-    return (sub_moment(pair_tuple(a,b)) * sub_moment(single_tuple(cc))
-            + sub_moment(pair_tuple(a,cc)) * sub_moment(single_tuple(b))
-            + sub_moment(pair_tuple(b,cc)) * sub_moment(single_tuple(a))
-            - 2 * sub_moment(single_tuple(a)) * sub_moment(single_tuple(b)) * sub_moment(single_tuple(cc)))
+            result += term
 
+        return result
+
+    return moment_expansion(labels)
 
 def _get_moment_ode_func(crn, moment=2, clip_negative=True):
     """
